@@ -283,7 +283,7 @@
 
   .konu { border-bottom: 1px solid #E8EDF5; }
   .konu:last-of-type { border-bottom: 0; }
-  .konu summary {
+  .konu > summary {
     list-style: none;
     cursor: pointer;
     display: grid;
@@ -293,9 +293,9 @@
     padding: 13px 16px 13px 20px;
     position: relative;
   }
-  .konu summary::-webkit-details-marker { display: none; }
+  .konu > summary::-webkit-details-marker { display: none; }
   /* kitap sırtı */
-  .konu summary::before {
+  .konu > summary::before {
     content: "";
     position: absolute;
     left: 0; top: 8px; bottom: 8px;
@@ -303,7 +303,7 @@
     border-radius: 0 2px 2px 0;
     background: var(--renk);
   }
-  .konu summary:hover { background: #F6F8FC; }
+  .konu > summary:hover { background: #F6F8FC; }
 
   .k-ad {
     font-family: var(--serif);
@@ -355,6 +355,55 @@
   }
   .ic .anlatim a { font-family: var(--sans); font-style: normal; font-weight: 500; color: var(--renk); }
 
+  .k-durum:empty { display: none; }
+
+  .nasil {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--cizgi);
+  }
+  .nasil h4 {
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--renk);
+    margin: 0 0 4px;
+  }
+  .nasil p { margin: 0; font-size: .95rem; line-height: 1.5; }
+  .nasil .soru {
+    background: color-mix(in srgb, var(--renk) 7%, #fff);
+    border-radius: 4px;
+    padding: 10px 12px;
+  }
+  .cozum { margin-top: 8px; }
+  .cozum summary {
+    cursor: pointer;
+    font-size: .88rem;
+    font-weight: 500;
+    color: var(--renk);
+  }
+  .cozum p { margin-top: 6px; font-family: var(--serif); font-size: 1rem; }
+  @media (max-width: 760px) { .nasil { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+
+  /* ---------- Nasıl çalışıyorum ---------- */
+  .yontem {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding-bottom: 36px;
+  }
+  .yontem h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    margin: 0 0 6px;
+  }
+  .yontem p { margin: 0; color: var(--soluk); font-size: .98rem; }
+  @media (max-width: 760px) { .yontem { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
   mark { background: var(--fosfor); color: inherit; padding: 0 1px; border-radius: 2px; }
 
   .bos { padding: 48px 0 64px; color: var(--soluk); max-width: 32em; }
@@ -379,8 +428,9 @@
     .siniflar { flex-wrap: wrap; overflow-x: visible; row-gap: 8px; }
     .sinif { padding: 2px 7px 0; min-width: 34px; }
     .sinif b { font-size: 1.35rem; }
-    .konu summary { grid-template-columns: 1fr 18px; }
-    .k-durum { display: none; }
+    .konu > summary { grid-template-columns: 1fr 18px; }
+    .k-durum { grid-column: 1; grid-row: 2; justify-self: start; }
+    .ok { grid-column: 2; grid-row: 1 / span 2; }
     .raf-govde::after { margin: 0 -5px; }
     .paylas { width: 100%; }
     .paylas .dugme { flex: 1; justify-content: center; }
@@ -398,9 +448,8 @@
 <header class="kap giris">
   <div>
     <h1>Ders rafı</h1>
-    <p>Ortaokul ve lisede matematik, geometri, fen bilimleri ve biyoloji konularını sınıf sınıf burada topluyorum. Her konunun yanına zamanla kendi anlatımımı ekleyeceğim: hangi örnekle başladığımı, nereye dikkat çektiğimi, hangi soruyla pekiştirdiğimi.</p>
-    <p>Şimdilik raflar dolu, kitaplar yazılıyor.</p>
-    <p class="imza">Cüneyt İnan</p>
+    <p>Ben Cüneyt İnan. Gebze Teknik Üniversitesi Moleküler Biyoloji ve Genetik bölümündenim; ortaokul ve lise öğrencilerine birebir matematik, geometri, fen bilimleri ve biyoloji dersi veriyorum.</p>
+    <p>Bu sayfada konuları sınıf sınıf topladım. 8 ve 9. sınıf matematikte her konunun içinde nasıl başladığımı, nereye dikkat çektiğimi ve çözümlü bir örnek soruyu bulabilirsiniz. Diğer sınıflar sırayla ekleniyor.</p>
   </div>
 
   <svg class="cizim" viewBox="0 0 216 216" role="img" aria-label="Kareli kâğıtta bir parabol, bir dik üçgen ve bir hücre">
@@ -420,6 +469,21 @@
     <text class="gec" x="160" y="160">5</text>
   </svg>
 </header>
+
+<section class="kap yontem" aria-label="Nasıl çalışıyorum">
+  <div>
+    <h2>Temelden başlıyorum</h2>
+    <p>Matematikte zorlanan öğrencide önce eksik kalan konuyu buluyorum. Temeli sağlam kurup ondan sonra ilerliyoruz, böylece her yeni konuya hazır geliniyor.</p>
+  </div>
+  <div>
+    <h2>Görerek anlatıyorum</h2>
+    <p>Kendi hazırladığım hareketli ve görsel sunumlarla ders işliyorum. Geometride şeklin nasıl değiştiğini, biyolojide süreçlerin nasıl işlediğini gösteriyorum.</p>
+  </div>
+  <div>
+    <h2>Planı birlikte kuruyoruz</h2>
+    <p>Güncel müfredatı takip ediyorum. Çalışma planını öğrencinin seviyesine ve hedefine göre, okul dersi ya da LGS ve YKS hazırlığı için birlikte belirliyoruz.</p>
+  </div>
+</section>
 
 <div class="ust">
   <div class="kap">
@@ -1022,12 +1086,262 @@ const BIYOLOJI = [
   }
 ];
 
+/* ================= ANLATIMLAR =================
+  Ders → sınıf → konu adı (yukarıdaki listedeki adla birebir aynı) → anlatım.
+    baslangic: konuya nasıl girdiğim
+    dikkat:    öğrencilerin en sık takıldığı yer
+    soru / cozum: çözümlü örnek soru (çözüm tıklayınca açılır)
+*/
+const ANLATIM = {
+  matematik: {
+    "8": {
+      "Çarpanlar ve katlar": {
+        baslangic: "Bir sayıyı asal çarpanlarına ayırmayı o sayının kimlik kartı gibi anlatıyorum: 72 = 2³ · 3². EBOB ve EKOK'u bu yazılıştan okumayı gösterince ezbere gerek kalmıyor.",
+        dikkat: "EBOB'da ortak asal çarpanların en küçük kuvvetleri, EKOK'ta bütün asal çarpanların en büyük kuvvetleri alınır. Öğrenciler bu ikisini en çok burada karıştırıyor.",
+        soru: "12 cm ve 18 cm boyundaki iki çubuk, artan parça kalmayacak şekilde eşit ve olabildiğince uzun parçalara kesilecek. Toplam kaç parça elde edilir?",
+        cozum: "EBOB(12, 18) = 6 olduğundan her parça 6 cm olur. 12 ÷ 6 + 18 ÷ 6 = 2 + 3 = 5 parça."
+      },
+      "Üslü ifadeler": {
+        baslangic: "Negatif üssü bir örüntüyle buluyoruz: 2³ = 8, 2² = 4, 2¹ = 2, 2⁰ = 1. Her adımda 2'ye bölünüyor, öyleyse 2⁻¹ = 1/2. Kural kendiliğinden ortaya çıkıyor.",
+        dikkat: "(−2)⁴ ile −2⁴ aynı şey değildir: birincisi 16, ikincisi −16. Parantezin, üssün neyi kapsadığını belirlediğini özellikle gösteriyorum.",
+        soru: "0,00042 sayısını bilimsel gösterimle yazınız.",
+        cozum: "0,00042 = 4,2 · 10⁻⁴. Virgül 4 basamak sağa kaydığı için üs −4 olur."
+      },
+      "Kareköklü ifadeler": {
+        baslangic: "Karekökü alan üzerinden anlatıyorum: alanı 50 cm² olan karenin kenarı √50 cm'dir. 50, 49 ile 64 arasında olduğu için kenarın 7 ile 8 arasında olduğunu tahmin ederek başlıyoruz.",
+        dikkat: "√9 + √16 ile √25 aynı değildir: 3 + 4 = 7, ama √25 = 5. Toplamanın kökün içine taşınamayacağını bu örnekle gösteriyorum.",
+        soru: "√12 + √27 işleminin sonucu nedir?",
+        cozum: "√12 = 2√3 ve √27 = 3√3. Toplam 5√3 olur."
+      },
+      "Veri analizi": {
+        baslangic: "Gerçek bir veriyle başlıyoruz: üç arkadaşın bir haftalık ekran süreleri. Aynı veriyi çizgi, sütun ve daire grafiğiyle çizip hangisinin neyi daha iyi gösterdiğini konuşuyoruz.",
+        dikkat: "Daire grafiğinde dilimin açısı, verinin bütüne oranıyla bulunur. Öğrenciler sık sık değeri doğrudan dereceye çevirmeye çalışıyor.",
+        soru: "40 öğrencinin 10'u en sevdiği spor olarak basketbolu seçmiş. Daire grafiğinde basketbol dilimi kaç derecedir?",
+        cozum: "10 / 40 = 1/4. 360° · 1/4 = 90°."
+      },
+      "Basit olayların olasılığı": {
+        baslangic: "Torbadan top çekmeyi gerçekten deniyoruz. Önce tahmin, sonra hesap: olasılık, istenen durumların sayısının bütün durumların sayısına oranıdır.",
+        dikkat: "Olasılık her zaman 0 ile 1 arasındadır. 1'den büyük bir sonuç bulan öğrenci pay ile paydayı karıştırmıştır; bu kontrolü her soruda yaptırıyorum.",
+        soru: "Bir torbada 3 kırmızı, 5 mavi ve 2 sarı top var. Rastgele çekilen bir topun mavi olmama olasılığı kaçtır?",
+        cozum: "Mavi olmayan 3 + 2 = 5 top var, toplam 10 top var. Olasılık 5/10 = 1/2."
+      },
+      "Cebirsel ifadeler ve özdeşlikler": {
+        baslangic: "(a + b)² ifadesini kenarı a + b olan bir karenin alanı olarak çiziyoruz. Kare dört parçaya ayrılınca a² + 2ab + b² kendiliğinden görünüyor.",
+        dikkat: "(a + b)² ≠ a² + b². En yaygın hata bu; 2ab teriminin nereden geldiğini çizimde gösterince bir daha unutulmuyor.",
+        soru: "x² − 9 ifadesini çarpanlarına ayırınız.",
+        cozum: "İki kare farkı: x² − 3² = (x − 3)(x + 3)."
+      },
+      "Doğrusal denklemler": {
+        baslangic: "Taksi ücretiyle başlıyoruz: açılış 30 TL, kilometresi 15 TL. Tabloyu, denklemi (y = 15x + 30) ve grafiği aynı ilişkinin üç farklı görünüşü olarak birlikte kuruyoruz.",
+        dikkat: "Eğim, x bir birim artınca y'nin ne kadar değiştiğidir. Eğim hesaplanırken iki noktanın sırası karıştırılınca işaret hatası çıkıyor.",
+        soru: "(1, 3) ve (3, 7) noktalarından geçen doğrunun eğimi kaçtır?",
+        cozum: "Eğim = (7 − 3) / (3 − 1) = 4 / 2 = 2."
+      },
+      "Eşitsizlikler": {
+        baslangic: "Teraziyle düşünüyoruz: iki kefeye aynı ağırlığı eklemek dengeyi bozmaz. Sonra 'en az', 'en fazla', 'den fazla' gibi ifadeleri sembole çevirme alıştırması yapıyoruz.",
+        dikkat: "Eşitsizliğin iki tarafı negatif bir sayıyla çarpılır ya da bölünürse yön değişir. −2x > 6 ise x > −3 değil, x < −3 olur.",
+        soru: "3 − 2x ≥ 11 eşitsizliğini çözünüz.",
+        cozum: "−2x ≥ 8. İki taraf −2'ye bölününce yön değişir: x ≤ −4."
+      },
+      "Üçgenler": {
+        baslangic: "Pisagor bağıntısını kareli kâğıtta 3-4-5 üçgeni çizip kenarlarına kareler kurarak buluyoruz: 9 + 16 = 25.",
+        dikkat: "Pisagor yalnızca dik üçgende geçerlidir ve hipotenüs dik açının karşısındaki kenardır. Hipotenüs yanlış seçilince bütün işlem yanlış gidiyor.",
+        soru: "Dik kenarları 6 cm ve 8 cm olan bir dik üçgenin hipotenüsü kaç cm'dir?",
+        cozum: "6² + 8² = 36 + 64 = 100. Hipotenüs √100 = 10 cm."
+      },
+      "Eşlik ve benzerlik": {
+        baslangic: "Bir fotoğrafı büyütmek benzerliğe, aynı fotoğrafın kopyası eşliğe örnek. Benzer şekillerde açıların aynı kaldığını, kenarların aynı oranla büyüdüğünü ölçerek görüyoruz.",
+        dikkat: "Oran kurarken karşılıklı kenarları doğru eşleştirmek gerekir. Kısa kenar uzun kenarla eşlenince oran ters çıkıyor; şekilleri aynı yöne çevirip çizmek bunu önlüyor.",
+        soru: "Kenarları 3, 4 ve 5 cm olan bir üçgene benzer bir üçgenin en uzun kenarı 15 cm'dir. Bu üçgenin çevresi kaç cm'dir?",
+        cozum: "Benzerlik oranı 15 / 5 = 3. Çevre 3 · (3 + 4 + 5) = 36 cm."
+      },
+      "Dönüşüm geometrisi": {
+        baslangic: "Kareli kâğıtta bir harfi kaydırıyor ve aynada yansıtıyoruz. Öteleme kaydırma, yansıma aynadaki görüntü olarak başlıyor, sonra koordinatlarla yazıyoruz.",
+        dikkat: "x eksenine göre yansımada y'nin, y eksenine göre yansımada x'in işareti değişir. Ekseni ayna gibi düşünmek karışıklığı önlüyor.",
+        soru: "A(2, −3) noktasının y eksenine göre yansımasının koordinatları nedir?",
+        cozum: "y eksenine göre yansımada x'in işareti değişir: A′(−2, −3)."
+      },
+      "Geometrik cisimler": {
+        baslangic: "Silindiri bir konserve kutusunun etiketini açarak anlatıyorum: etiket bir dikdörtgendir ve bir kenarı tabanın çevresine eşittir.",
+        dikkat: "Yüzey alanı ile hacim karışıyor: yüzey alanı kutuyu kaplamak için gereken kâğıt, hacim kutuya sığan su. Birimleri (cm² ve cm³) ayrı tutmayı alışkanlık hâline getiriyoruz.",
+        soru: "Yarıçapı 3 cm, yüksekliği 10 cm olan bir silindirin hacmi kaç cm³'tür? (π = 3 alınız.)",
+        cozum: "V = π · r² · h = 3 · 9 · 10 = 270 cm³."
+      }
+    },
+    "9": {
+      "Üslü ifadeler": {
+        baslangic: "8. sınıftaki kuralları hatırlatıp kesirli üslere geçiyoruz: 4'ün 1/2. kuvveti neden 2'dir? Çünkü bu sayı kendisiyle çarpılınca üsler toplanır ve 4¹ = 4 çıkmalı; kendisiyle çarpılınca 4 veren sayı da 2.",
+        dikkat: "Üslü ifadelerde toplama yapılırken üsler toplanmaz: 2³ + 2³ = 2 · 2³ = 2⁴'tür, 2⁶ değil.",
+        soru: "2⁵ · 4³ ifadesini 2'nin bir kuvveti olarak yazınız.",
+        cozum: "4³ = (2²)³ = 2⁶. 2⁵ · 2⁶ = 2¹¹."
+      },
+      "Köklü ifadeler": {
+        baslangic: "√ işaretini 'kendisiyle çarpılınca bu sayıyı veren negatif olmayan sayı' diye tanımlıyor, küpkökü de aynı mantıkla kuruyoruz.",
+        dikkat: "√(x²) = |x|'tir, x değil; çünkü x negatif olabilir. Bu ayrıntıyı mutlak değerle bağlantı kurarak gösteriyorum.",
+        soru: "√18 − √8 + √50 işleminin sonucu nedir?",
+        cozum: "√18 = 3√2, √8 = 2√2, √50 = 5√2. 3√2 − 2√2 + 5√2 = 6√2."
+      },
+      "Sayı kümeleri": {
+        baslangic: "Kümeleri iç içe halkalar gibi çiziyoruz: doğal sayılar tam sayıların, tam sayılar rasyonel sayıların içinde. √2'nin neden hiçbir kesirle yazılamadığını konuşarak irrasyonel sayılara geçiyoruz.",
+        dikkat: "Her sonsuz ondalık irrasyonel değildir: 0,333… = 1/3 rasyoneldir. Devirli ondalıklarla devirsiz sonsuz ondalıkları ayırmayı örneklerle çalışıyoruz.",
+        soru: "√16, π, 0,25 ve −3/4 sayılarından hangisi irrasyoneldir?",
+        cozum: "√16 = 4, 0,25 = 1/4 ve −3/4 rasyoneldir. İrrasyonel olan π'dir."
+      },
+      "Gerçek sayı aralıkları": {
+        baslangic: "Bir otoparkın 'en az 2, en fazla 5 saat' kuralını sayı doğrusuna çizerek [2, 5] aralığına ulaşıyoruz. Dolu ve boş uç noktanın farkını bu örnek üzerinden konuşuyoruz.",
+        dikkat: "Köşeli parantez ucu dahil eder, normal parantez etmez. Kesişim ve birleşimde uç noktaları ayrı ayrı kontrol etmeyi alışkanlık hâline getiriyoruz.",
+        soru: "A = [−2, 4) ve B = (1, 6] aralıklarının kesişimi nedir?",
+        cozum: "Ortak kısım 1'den büyük, 4'ten küçük sayılardır: A ∩ B = (1, 4)."
+      },
+      "Özdeşlikler": {
+        baslangic: "(a + b)² ve a² − b² özdeşliklerini alan modelleriyle çiziyoruz, sonra 99² ya da 51 · 49 gibi işlemleri akıldan yaparak özdeşliğin işe yaradığını gösteriyorum.",
+        dikkat: "Özdeşlik her x için doğrudur, denklem ise yalnızca bazı x değerleri için. Bu ayrım muhakeme sorularında çok önemli.",
+        soru: "51 · 49 işlemini bir özdeşlik kullanarak hesaplayınız.",
+        cozum: "51 · 49 = (50 + 1)(50 − 1) = 50² − 1² = 2500 − 1 = 2499."
+      },
+      "Fonksiyon kavramı": {
+        baslangic: "Fonksiyonu bir makine gibi anlatıyorum: içine bir sayı girer, kurala göre tek bir sayı çıkar. Otomat makinesi örneğiyle 'her girdiye tek çıktı' şartını konuşuyoruz.",
+        dikkat: "Bir girdiye iki farklı çıktı veren ilişki fonksiyon değildir; ama iki farklı girdinin aynı çıktıyı vermesi sorun değildir. Bu ayrımı tablolarla çalışıyoruz.",
+        soru: "f(x) = 3x − 2 ise f(4) kaçtır?",
+        cozum: "f(4) = 3 · 4 − 2 = 10."
+      },
+      "Doğrusal fonksiyonlar": {
+        baslangic: "Her ay sabit miktarda dolan bir kumbarayla başlıyoruz. Sabit artış doğrusal fonksiyon demek; grafiğin doğru olması bu sabit artıştan geliyor.",
+        dikkat: "f(x) = ax + b'de a artış hızını (eğim), b başlangıç değerini, yani grafiğin y eksenini kestiği yeri verir. b'yi x eksenini kestiği yer sanmak sık yapılan bir hata.",
+        soru: "Bir tarife aylık 200 TL sabit ücret ve her GB için 25 TL alıyor. 6 GB kullanan biri kaç TL öder?",
+        cozum: "f(x) = 25x + 200. f(6) = 150 + 200 = 350 TL."
+      },
+      "Fonksiyonların nitel özellikleri": {
+        baslangic: "Bir günlük sıcaklık grafiğini okuyarak başlıyoruz: hangi saatlerde artıyor, en yüksek nerede, ne zaman sıfırın altında? Formülden önce grafik okumayı öğreniyoruz.",
+        dikkat: "Artan ve azalan aralıklar y değerleriyle değil, x değerleriyle yazılır. 'Fonksiyon 2 ile 5 arasında artıyor' derken 2 ve 5'in x değerleri olduğunu vurguluyorum.",
+        soru: "f(x) = −2x + 6 fonksiyonunun sıfırını bulunuz. Fonksiyon hangi x değerleri için pozitiftir?",
+        cozum: "−2x + 6 = 0 ise x = 3. Eğim negatif olduğu için fonksiyon x < 3 iken pozitiftir."
+      },
+      "Mutlak değer fonksiyonu": {
+        baslangic: "Mutlak değeri sayı doğrusunda sıfıra uzaklık olarak tanımlıyorum. f(x) = |x| grafiğinin neden V harfine benzediğini birkaç nokta yerleştirerek buluyoruz.",
+        dikkat: "|x| = −3 denkleminin çözümü yoktur, çünkü uzaklık negatif olamaz. İşlemi mekanik yapan öğrenci x = ±3 yazabiliyor.",
+        soru: "|x − 2| = 5 denkleminin çözüm kümesi nedir?",
+        cozum: "x − 2 = 5 veya x − 2 = −5. x = 7 veya x = −3; çözüm kümesi {−3, 7}."
+      },
+      "Doğrusal denklem ve eşitsizlikler": {
+        baslangic: "İki tarifeyi karşılaştırarak başlıyoruz: 'Hangisi ne zaman daha ucuz?' sorusu bir denkleme ve bir eşitsizliğe dönüşüyor; cevabı grafikte iki doğrunun kesiştiği yerde görüyoruz.",
+        dikkat: "Eşitsizlik negatif bir sayıyla çarpılınca yön değişir. Bulunan sonucu her zaman bir sayı deneyerek kontrol ettiriyorum.",
+        soru: "A tarifesi 100 + 10x TL, B tarifesi 40 + 15x TL ise x kaç olduğunda A daha ucuzdur?",
+        cozum: "100 + 10x < 40 + 15x ise 60 < 5x, yani x > 12. 12'den fazla kullanımda A daha ucuzdur."
+      },
+      "Üçgende açılar": {
+        baslangic: "Kâğıttan bir üçgen kesip köşelerini koparıyor ve yan yana koyuyoruz: üç açı bir doğru açı oluşturuyor, yani 180°. Kuralı ezberlemeden görüyoruz.",
+        dikkat: "Bir dış açı, kendisine komşu olmayan iki iç açının toplamına eşittir. Komşu iç açıyı da toplama katmak sık yapılan bir hata.",
+        soru: "Bir üçgenin iki iç açısı 50° ve 65°'dir. Üçüncü köşedeki dış açı kaç derecedir?",
+        cozum: "Dış açı, komşu olmayan iki iç açının toplamıdır: 50° + 65° = 115°."
+      },
+      "Açı–kenar ilişkileri": {
+        baslangic: "Üç çubukla üçgen kurmayı deniyoruz: 2, 3 ve 7 cm'lik çubuklar neden birleşmiyor? Üçgen eşitsizliğini böyle keşfediyoruz.",
+        dikkat: "Bir kenarın alabileceği değerleri bulurken hem diğer iki kenarın farkından büyük hem toplamından küçük olmasını kontrol etmek gerekir. Alt sınır genellikle unutuluyor.",
+        soru: "Kenarları 4 cm ve 9 cm olan bir üçgenin üçüncü kenarı tam sayı ise kaç farklı değer alabilir?",
+        cozum: "9 − 4 < x < 9 + 4, yani 5 < x < 13. x = 6, 7, …, 12 olmak üzere 7 değer."
+      },
+      "Geometrik ispat": {
+        baslangic: "İspata 'neden?' sorusuyla başlıyoruz. Bir iddiayı önce birkaç çizimde deniyor, sonra her çizimde neden doğru olduğunu adım adım gerekçelendiriyoruz.",
+        dikkat: "Birkaç örnekte doğru çıkması bir şeyi ispatlamaz; tek bir karşı örnek ise yanlış olduğunu gösterir. Bu farkı özellikle vurguluyorum.",
+        soru: "İkizkenar bir üçgende tabana ait yüksekliğin tabanı iki eş parçaya ayırdığını gösteriniz.",
+        cozum: "Eş kenarlar b, yükseklik h olsun. Yükseklik iki dik üçgen oluşturur ve Pisagor'dan her iki taban parçası da √(b² − h²)'ye eşittir. Parçalar eşit olduğundan yükseklik tabanı ikiye böler."
+      },
+      "Geometrik dönüşümler": {
+        baslangic: "Kareli kâğıtta bir şekli kaydırıyor, aynada yansıtıyor ve bir nokta etrafında çeviriyoruz. Üç dönüşümde de şeklin boyutunun ve açılarının değişmediğini ölçerek görüyoruz.",
+        dikkat: "Dönmede merkez ve yön belirtilmelidir. Orijin etrafında saat yönünün tersine 90° dönmede (x, y) noktası (−y, x) olur; işaretler sık karışıyor.",
+        soru: "A(3, 1) noktası orijin etrafında saat yönünün tersine 90° döndürülürse hangi noktaya gelir?",
+        cozum: "(x, y) → (−y, x) kuralıyla A′(−1, 3)."
+      },
+      "Eşlik": {
+        baslangic: "İki üçgenin eş olduğunu göstermek için bütün kenar ve açıları ölçmek gerekmiyor; hangi üç bilgi yeter? KKK, KAK ve AKA koşullarını çizim yaparak buluyoruz.",
+        dikkat: "Üç açının eşit olması eşlik için yetmez, yalnızca benzerliği gösterir. Aynı açılı ama farklı boyutta iki üçgen çizerek gösteriyorum.",
+        soru: "ABC ve DEF üçgenlerinde AB = DE, A açısı = D açısı ve AC = DF ise bu üçgenler hangi koşula göre eştir?",
+        cozum: "İki kenar ve aralarındaki açı eşit: KAK (kenar-açı-kenar) eşlik koşulu."
+      },
+      "Benzerlik": {
+        baslangic: "Bir ağacın boyunu gölgesiyle ölçme problemiyle başlıyoruz. Güneş ışınları paralel geldiği için ağaç ile bir çubuğun oluşturduğu üçgenler benzerdir.",
+        dikkat: "Oran kurarken karşılık gelen kenarları eşleştirmek gerekir. Benzer üçgenleri aynı yöne çevirip yeniden çizmek bu hatayı büyük ölçüde önlüyor.",
+        soru: "Boyu 1,5 m olan bir öğrencinin gölgesi 2 m iken, aynı anda bir ağacın gölgesi 12 m'dir. Ağacın boyu kaç m'dir?",
+        cozum: "1,5 / 2 = h / 12, buradan h = 9 m."
+      },
+      "Tales, Öklid ve Pisagor": {
+        baslangic: "Pisagor'u alan modeliyle ispatlıyor, sonra dik üçgende yüksekliğin oluşturduğu benzer üçgenlerden Öklid bağıntılarını kendimiz çıkarıyoruz. Formülün nereden geldiğini bilen öğrenci daha az hata yapıyor.",
+        dikkat: "h² = p · k bağıntısındaki p ve k, yüksekliğin hipotenüs üzerinde ayırdığı parçalardır; dik kenarlarla karıştırılmamalı.",
+        soru: "Bir dik üçgende hipotenüse ait yükseklik, hipotenüsü 4 cm ve 9 cm'lik parçalara ayırıyor. Yükseklik kaç cm'dir?",
+        cozum: "h² = 4 · 9 = 36, buradan h = 6 cm."
+      },
+      "Algoritma": {
+        baslangic: "Çay demlemenin adımlarını yazarak başlıyoruz: sıra önemli mi, bir adım atlanırsa ne olur? Sonra aynı düşünceyi sayılarla ilgili adımlara uyguluyoruz.",
+        dikkat: "Bir algoritma her girdi için doğru çalışmalı. Yazılan adımları uç değerlerle (0, 1, negatif sayı) denemeyi alışkanlık hâline getiriyoruz.",
+        soru: "Algoritma: 1) n'yi al. 2) n çiftse 2'ye böl, tekse 3 ile çarpıp 1 ekle. 3) n = 1 olana kadar 2. adımı tekrarla. n = 6 için 2. adım kaç kez uygulanır?",
+        cozum: "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1. 2. adım 8 kez uygulanır."
+      },
+      "Mantık": {
+        baslangic: "Günlük cümlelerle başlıyoruz: 'Yağmur yağarsa maç iptal olur.' Bu cümle ne zaman yalan olur? Doğruluk tablosunu böyle sezgiyle kuruyoruz.",
+        dikkat: "'p ise q' önermesi yalnızca p doğru, q yanlış olduğunda yanlıştır. p yanlışken önermenin de yanlış olduğu sanılıyor.",
+        soru: "p: '7 bir asal sayıdır.' q: '7 çift sayıdır.' 'p ve q' ile 'p veya q' önermelerinin doğruluk değerleri nedir?",
+        cozum: "p doğru, q yanlış. 'p ve q' yanlış, 'p veya q' doğrudur."
+      },
+      "Araştırma süreci": {
+        baslangic: "Öğrencinin gerçekten merak ettiği bir soruyla başlıyoruz: 'Okula gelme süremiz ne kadar?' Sorunun nasıl sorulacağını, kimden veri toplanacağını ve verinin nasıl kaydedileceğini birlikte planlıyoruz.",
+        dikkat: "Yönlendirici sorular ve tek bir gruptan veri toplamak sonucu çarpıtır. 'Sence servis pahalı değil mi?' sorusunun neden kötü olduğunu tartışıyoruz.",
+        soru: "Okuldaki öğrencilerin spor alışkanlıklarını araştırmak için anket yalnızca basketbol takımına uygulanırsa ne sorun olur?",
+        cozum: "Örneklem okulu temsil etmez; spor yapan öğrenciler olduğundan fazla temsil edilir ve sonuç yanlı çıkar."
+      },
+      "Grafikler": {
+        baslangic: "Aynı veri setini nokta grafiği, histogram ve kutu grafiğiyle çiziyor, her birinin neyi gösterip neyi gizlediğini karşılaştırıyoruz.",
+        dikkat: "Kutu grafiğinde kutunun uzunluğu verinin ortadaki yarısının yayılımını gösterir, veri sayısını değil. Uzun kutu 'daha çok veri' diye yorumlanabiliyor.",
+        soru: "Bir kutu grafiğinde 1. çeyrek 20, ortanca 28, 3. çeyrek 35'tir. Çeyrekler açıklığı kaçtır?",
+        cozum: "Çeyrekler açıklığı = 35 − 20 = 15."
+      },
+      "Merkezî eğilim ölçüleri": {
+        baslangic: "Bir iş yerindeki maaşları konuşuyoruz: dokuz kişi 30.000 TL, patron 300.000 TL alıyorsa 'ortalama maaş' neyi anlatır? Ortalama ile ortanca arasındaki farkı bu örnek çok iyi gösteriyor.",
+        dikkat: "Uç değerler ortalamayı çok, ortancayı az etkiler. Ortanca bulunurken verilerin önce sıralanması gerektiği de sık unutuluyor.",
+        soru: "7, 3, 9, 3, 8 verilerinin ortalaması, ortancası ve tepe değeri nedir?",
+        cozum: "Sıralı hâli 3, 3, 7, 8, 9. Ortalama 30 / 5 = 6, ortanca 7, tepe değer 3."
+      },
+      "Yayılım ölçüleri": {
+        baslangic: "Ortalaması aynı iki öğrencinin notlarıyla başlıyoruz: biri hep 70 alıyor, diğeri 40 ile 100 arasında gidip geliyor. Aynı ortalama, farklı istikrar; standart sapma bu farkı ölçüyor.",
+        dikkat: "Standart sapmada farkların karesi alınır, çünkü yoksa pozitif ve negatif farklar birbirini götürür. Hesabın bu adımının mantığını mutlaka konuşuyoruz.",
+        soru: "A öğrencisinin notları 70, 70, 70; B öğrencisinin notları 40, 70, 100. Hangisinin standart sapması daha büyüktür?",
+        cozum: "İkisinin de ortalaması 70. A'nın bütün notları ortalamaya eşit olduğundan standart sapması 0'dır. B'nin notları ortalamadan 30 uzaklaştığı için B'ninki daha büyüktür."
+      },
+      "Yorum ve çıkarım": {
+        baslangic: "Bir haberdeki grafiği birlikte inceliyoruz: eksen nereden başlıyor, örneklem kaç kişi, başlık veriyle uyumlu mu? Veriyi okumak kadar sorgulamak da öğreniliyor.",
+        dikkat: "İki değişkenin birlikte artması birinin diğerine yol açtığını göstermez. Dondurma satışları ile boğulma vakalarının yazın birlikte artması klasik örneğimiz.",
+        soru: "Bir sütun grafiğinde y ekseni 95'ten başlıyor; iki sütun 96 ve 98'i gösteriyor. Grafik nasıl bir yanılgıya yol açabilir?",
+        cozum: "Eksen sıfırdan başlamadığı için 2 birimlik fark çok büyük görünür; ikinci sütun ilkinin üç katı gibi algılanabilir."
+      },
+      "Temel kavramlar": {
+        baslangic: "Bir zar atışını yazıya döküyoruz: deney ne, çıktılar ne, örnek uzay hangi küme, 'çift sayı gelmesi' olayı hangi alt küme? Kavramları tek bir örnekte netleştiriyoruz.",
+        dikkat: "Örnek uzay bütün olası çıktılardır, olay ise bunların bir alt kümesi. İki zar atıldığında örnek uzayın 36 elemanlı olduğunu tabloyla gösteriyorum.",
+        soru: "İki madeni para atılıyor. Örnek uzayı yazınız ve 'en az bir yazı gelmesi' olayını belirtiniz.",
+        cozum: "Y yazı, T tura olmak üzere örnek uzay {YY, YT, TY, TT}. En az bir yazı: {YY, YT, TY}."
+      },
+      "Deneysel ve teorik olasılık": {
+        baslangic: "Bir parayı defalarca atıp sonuçları kaydediyoruz. Az atışta oranın 1/2'den uzak olabildiğini, atış sayısı arttıkça 1/2'ye yaklaştığını kendi verimizle görüyoruz.",
+        dikkat: "Geçmiş sonuçlar bir sonraki atışı etkilemez. Üst üste 5 tura geldi diye yazı gelme olasılığı artmaz; buna kumarbaz yanılgısı deniyor.",
+        soru: "Bir zar 60 kez atılmış ve 6 sayısı 15 kez gelmiş. 6 gelmesinin deneysel ve teorik olasılığı nedir?",
+        cozum: "Deneysel olasılık 15 / 60 = 1/4, teorik olasılık 1/6."
+      },
+      "Olası durumları listeleme": {
+        baslangic: "Bir dondurmacıda 3 çeşit külah ve 4 çeşit dondurma varsa kaç seçenek olur? Önce tek tek yazıp sonra tabloya, en sonda ağaç şemasına geçiyoruz.",
+        dikkat: "Listelemeden önce sıranın önemli olup olmadığını sormak gerekir. 'Ali-Ayşe' ile 'Ayşe-Ali' aynı ikili mi farklı mı, soruya göre değişir.",
+        soru: "Bir zar ile bir madeni para birlikte atılıyor. Kaç farklı durum vardır ve 'tura ile çift sayı' gelme olasılığı kaçtır?",
+        cozum: "6 · 2 = 12 durum. Tura ile çift sayı: T2, T4, T6, yani 3 durum. Olasılık 3/12 = 1/4."
+      }
+    }
+  }
+};
+
 const DERSLER = [
-  { id: "matematik", ad: "Matematik", veri: MATEMATIK },
-  { id: "geometri",  ad: "Geometri",  veri: MATEMATIK, suz: "g" },
-  { id: "fen",       ad: "Fen Bilimleri", veri: FEN },
-  { id: "biyoloji",  ad: "Biyoloji",  veri: BIYOLOJI }
+  { id: "matematik", ad: "Matematik", veri: MATEMATIK, anahtar: "matematik" },
+  { id: "geometri",  ad: "Geometri",  veri: MATEMATIK, anahtar: "matematik", suz: "g" },
+  { id: "fen",       ad: "Fen Bilimleri", veri: FEN, anahtar: "fen" },
+  { id: "biyoloji",  ad: "Biyoloji",  veri: BIYOLOJI, anahtar: "biyoloji" }
 ];
+const anlatimVer = (ders, sinif, konu) => ((ANLATIM[ders.anahtar] || {})[sinif.id] || {})[konu.ad];
 
 /* ---------- yardımcılar ---------- */
 const TR = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u" };
@@ -1106,25 +1420,35 @@ function ustuCiz() {
   ara.placeholder = `${ders.ad} konularında ara…`;
 }
 
-function konuHTML(konu, alan, q) {
+const anlatimMetni = an => an ? [an.baslangic, an.dikkat, an.soru, an.cozum].join(" ") : "";
+
+function konuHTML(konu, alan, q, an) {
   const alt = konu.alt || [];
   const renk = ALANLAR[alan].renk;
   const onizleme = alt.slice(0, 3).map((a, i) => i ? kucukBas(a) : a).join(", ") + (alt.length > 3 ? "…" : "");
-  const acik = q && !katla(konu.ad).includes(q) && alt.some(a => katla(a).includes(q));
-  const anlatim = konu.link
-    ? `<p class="anlatim"><a href="${kac(konu.link)}">Anlatımı aç</a></p>`
-    : `<p class="anlatim">Anlatım hazırlanıyor.</p>`;
+  const acik = q && !katla(konu.ad).includes(q) &&
+    (alt.some(a => katla(a).includes(q)) || katla(anlatimMetni(an)).includes(q));
+  const durumYazi = an ? "Çözümlü örnek" : konu.link ? "Anlatım var" : "";
+  const blok = an ? `
+        <div class="nasil">
+          <div><h4>Nasıl başlıyorum</h4><p>${isaretle(an.baslangic, q)}</p></div>
+          <div><h4>Dikkat ettiğim nokta</h4><p>${isaretle(an.dikkat, q)}</p></div>
+          <div class="soru"><h4>Örnek soru</h4><p>${isaretle(an.soru, q)}</p>
+            <details class="cozum"><summary>Çözümü göster</summary><p>${isaretle(an.cozum, q)}</p></details>
+          </div>
+        </div>` : "";
+  const link = konu.link ? `<p class="anlatim"><a href="${kac(konu.link)}">Anlatımı aç</a></p>` : "";
   return `
     <details class="konu" style="--renk:${renk}"${acik ? " open" : ""}>
       <summary>
         <span><span class="k-ad">${isaretle(konu.ad, q)}</span>
           <span class="k-on">${isaretle(onizleme, q)}</span></span>
-        <span class="k-durum${konu.link ? " var" : ""}">${konu.link ? "Anlatım var" : "Hazırlanıyor"}</span>
+        <span class="k-durum${durumYazi ? " var" : ""}">${durumYazi}</span>
         <svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
       </summary>
       <div class="ic">
         <ul>${alt.map(a => `<li>${isaretle(a, q)}</li>`).join("")}</ul>
-        ${anlatim}
+        ${blok}${link}
       </div>
     </details>`;
 }
@@ -1138,7 +1462,8 @@ function sinifHTML(ders, sinif, q, aramaModu) {
       const alan = k.alan || tema.alan;
       if (ders.suz && alan !== ders.suz) return false;
       if (!q || temaEsles) return true;
-      return katla(k.ad).includes(q) || (k.alt || []).some(a => katla(a).includes(q));
+      return katla(k.ad).includes(q) || (k.alt || []).some(a => katla(a).includes(q)) ||
+        katla(anlatimMetni(anlatimVer(ders, sinif, k))).includes(q);
     });
     if (!konular.length) return "";
     temaSay++;
@@ -1153,7 +1478,7 @@ function sinifHTML(ders, sinif, q, aramaModu) {
           <span class="kac">${konular.length} konu</span>
         </div>
         <div class="raf-govde">
-          ${konular.map(k => konuHTML(k, k.alan || tema.alan, q)).join("")}
+          ${konular.map(k => konuHTML(k, k.alan || tema.alan, q, anlatimVer(ders, sinif, k))).join("")}
         </div>
       </section>`;
   }).join("");
