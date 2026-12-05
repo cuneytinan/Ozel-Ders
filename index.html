@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ders Rafı | Cüneyt İnan</title>
+<meta name="description" content="Ortaokul ve lise matematik, geometri, fen bilimleri ve biyoloji konuları, sınıf sınıf. Cüneyt İnan'ın konu anlatım rafı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --kagit: #FBFCFE;
+    --kare: #E4EBF5;
+    --murekkep: #18264A;
+    --soluk: #56627F;
+    --cizgi: #D3DCE9;
+    --fosfor: #FFE45C;
+    --beyaz: #FFFFFF;
+    --mat: #2350C8;
+    --geo: #7A3DB8;
+    --bio: #0E7C66;
+    --serif: "STIX Two Text", "Times New Roman", serif;
+    --sans: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--murekkep);
+    background-color: var(--kagit);
+    background-image:
+      linear-gradient(var(--kare) 1px, transparent 1px),
+      linear-gradient(90deg, var(--kare) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: -1px -1px;
+  }
+
+  a { color: var(--mat); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  :focus-visible {
+    outline: 2px solid var(--mat);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .kap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Giriş ---------- */
+  .giris {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: end;
+    padding-top: 72px;
+    padding-bottom: 36px;
+  }
+  .giris h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.6rem, 7vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    margin: 0 0 20px;
+  }
+  .giris p { margin: 0 0 12px; max-width: 34em; font-size: 1.08rem; }
+  .giris .imza {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--soluk);
+    margin-top: 18px;
+  }
+
+  .cizim { width: 216px; height: 216px; display: block; }
+  .cizim .eksen { stroke: var(--murekkep); stroke-width: 1.5; fill: none; }
+  .cizim .egri  { stroke: var(--mat); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+  .cizim .ucgen { stroke: var(--geo); stroke-width: 2.5; fill: rgba(122,61,184,0.08); stroke-linejoin: round; }
+  .cizim .dik   { stroke: var(--geo); stroke-width: 1.5; fill: none; }
+  .cizim .zar   { stroke: var(--bio); stroke-width: 2.5; fill: rgba(14,124,102,0.08); }
+  .cizim .cekirdek { stroke: var(--bio); stroke-width: 2; fill: rgba(14,124,102,0.22); }
+  .cizim .nokta { fill: var(--murekkep); }
+  .cizim .ribo  { fill: var(--bio); }
+  .cizim text   { font-family: var(--serif); font-style: italic; font-size: 13px; fill: var(--murekkep); }
+
+  .ciz { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ciz 1.3s ease-out forwards; }
+  .ciz.g1 { animation-delay: .15s; }
+  .cizim .dolu.ciz { fill-opacity: 0; }
+  .cizim .ucgen.ciz { animation: ciz 1.1s ease-out .8s forwards, dolgu .6s ease-out 1.8s forwards; }
+  .cizim .zar.ciz { animation: ciz 1.1s ease-out 1.3s forwards, dolgu .6s ease-out 2.2s forwards; }
+  .cizim .gec { opacity: 0; animation: belir .4s ease-out 2.3s forwards; }
+  @keyframes ciz { to { stroke-dashoffset: 0; } }
+  @keyframes dolgu { to { fill-opacity: 1; } }
+  @keyframes belir { to { opacity: 1; } }
+
+  /* ---------- Yapışkan seçim bandı ---------- */
+  .ust {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: rgba(251,252,254,0.95);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-top: 1px solid var(--cizgi);
+    border-bottom: 1px solid var(--cizgi);
+  }
+
+  .dersler {
+    display: flex;
+    gap: 2px 22px;
+    flex-wrap: wrap;
+    padding: 12px 0 4px;
+  }
+  .ders {
+    appearance: none;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.45rem;
+    line-height: 1.3;
+    color: var(--soluk);
+    padding: 0 3px;
+    margin-left: -3px;
+  }
+  .ders:hover { color: var(--murekkep); }
+  .ders[aria-selected="true"] {
+    color: var(--murekkep);
+    background: linear-gradient(transparent 55%, var(--fosfor) 55%, var(--fosfor) 92%, transparent 92%);
+  }
+
+  .siniflar {
+    display: flex;
+    align-items: flex-end;
+    gap: 0 18px;
+    overflow-x: auto;
+    padding: 6px 0 8px;
+    scrollbar-width: none;
+  }
+  .siniflar::-webkit-scrollbar { display: none; }
+  .kademe { display: flex; flex-direction: column; flex: none; }
+  .kademe > span { font-size: .78rem; color: var(--soluk); padding-left: 10px; }
+  .kademe > div { display: flex; }
+
+  .sinif {
+    appearance: none;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: var(--soluk);
+    padding: 2px 10px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font: inherit;
+    min-width: 42px;
+  }
+  .sinif b {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.55rem;
+    line-height: 1.15;
+    padding: 0 3px;
+  }
+  .sinif small { font-size: .74rem; line-height: 1.2; }
+  .sinif:hover { color: var(--murekkep); }
+  .sinif[aria-selected="true"] { color: var(--murekkep); }
+  .sinif[aria-selected="true"] b {
+    background: linear-gradient(transparent 52%, var(--fosfor) 52%, var(--fosfor) 90%, transparent 90%);
+  }
+
+  .arac {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 0 12px;
+  }
+  .arama { flex: 1 1 260px; position: relative; }
+  .arama input {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--murekkep);
+    background: var(--beyaz);
+    border: 1px solid var(--cizgi);
+    border-radius: 6px;
+    padding: 9px 12px 9px 36px;
+  }
+  .arama input::placeholder { color: #8A94AC; }
+  .arama svg {
+    position: absolute; left: 11px; top: 50%;
+    transform: translateY(-50%);
+    width: 16px; height: 16px;
+    stroke: var(--soluk); fill: none; stroke-width: 2;
+  }
+
+  .paylas { display: flex; gap: 8px; }
+  .dugme {
+    appearance: none;
+    font: inherit;
+    font-size: .92rem;
+    font-weight: 500;
+    color: var(--murekkep);
+    background: var(--beyaz);
+    border: 1px solid var(--cizgi);
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+  .dugme:hover { border-color: #AEBBD0; }
+  .dugme svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .dugme.tamam { color: var(--bio); border-color: var(--bio); }
+
+  /* ---------- Sınıf başlığı ---------- */
+  .sinif-bas { padding: 36px 0 4px; }
+  .sinif-bas h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1.15;
+    margin: 0 0 6px;
+  }
+  .sinif-bas p { margin: 0; color: var(--soluk); max-width: 40em; }
+  .sinif-bas .sayac { margin-top: 6px; font-size: .92rem; }
+
+  .lejant {
+    display: flex; flex-wrap: wrap; gap: 4px 16px;
+    margin: 10px 0 0; padding: 0; list-style: none;
+    font-size: .88rem; color: var(--soluk);
+  }
+  .lejant li { display: inline-flex; align-items: center; gap: 6px; }
+  .lejant i { width: 9px; height: 9px; border-radius: 2px; background: var(--renk); }
+
+  /* ---------- Raf (tema) ---------- */
+  .raf { margin: 28px 0 40px; }
+  .raf-bas {
+    display: flex; align-items: baseline; flex-wrap: wrap;
+    gap: 4px 12px; margin: 0 0 10px;
+  }
+  .raf-bas h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .raf-bas .alan { font-size: .85rem; font-weight: 500; color: var(--renk); }
+  .raf-bas .kac { font-size: .85rem; color: var(--soluk); margin-left: auto; }
+
+  .raf-govde {
+    background: var(--beyaz);
+    border: 1px solid var(--cizgi);
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+  }
+  /* rafın tahtası */
+  .raf-govde::after {
+    content: "";
+    display: block;
+    height: 7px;
+    margin: 0 -9px;
+    background: var(--murekkep);
+    border-radius: 2px;
+    box-shadow: 0 3px 0 rgba(24,38,74,0.12);
+  }
+
+  .konu { border-bottom: 1px solid #E8EDF5; }
+  .konu:last-of-type { border-bottom: 0; }
+  .konu summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr auto 18px;
+    align-items: center;
+    gap: 4px 16px;
+    padding: 13px 16px 13px 20px;
+    position: relative;
+  }
+  .konu summary::-webkit-details-marker { display: none; }
+  /* kitap sırtı */
+  .konu summary::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 5px;
+    border-radius: 0 2px 2px 0;
+    background: var(--renk);
+  }
+  .konu summary:hover { background: #F6F8FC; }
+
+  .k-ad {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.14rem;
+    line-height: 1.3;
+  }
+  .k-on {
+    display: block;
+    font-size: .92rem;
+    color: var(--soluk);
+    margin-top: 2px;
+  }
+  .k-durum { font-size: .82rem; color: var(--soluk); white-space: nowrap; }
+  .k-durum.var { color: var(--renk); font-weight: 500; }
+
+  .ok {
+    width: 14px; height: 14px;
+    stroke: var(--soluk); stroke-width: 2; fill: none;
+    transition: transform .2s ease;
+  }
+  .konu[open] .ok { transform: rotate(90deg); }
+  .konu[open] .k-on { display: none; }
+
+  .ic { padding: 2px 20px 18px 20px; }
+  .ic ul {
+    margin: 0; padding: 0; list-style: none;
+    columns: 2 220px; column-gap: 28px;
+  }
+  .ic li {
+    position: relative;
+    padding-left: 18px;
+    margin: 0 0 6px;
+    break-inside: avoid;
+  }
+  .ic li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: .55em;
+    width: 8px; height: 8px;
+    border: 1.5px solid var(--renk);
+  }
+  .ic .anlatim {
+    margin: 12px 0 0;
+    font-size: .92rem;
+    color: var(--soluk);
+    font-style: italic;
+    font-family: var(--serif);
+  }
+  .ic .anlatim a { font-family: var(--sans); font-style: normal; font-weight: 500; color: var(--renk); }
+
+  mark { background: var(--fosfor); color: inherit; padding: 0 1px; border-radius: 2px; }
+
+  .bos { padding: 48px 0 64px; color: var(--soluk); max-width: 32em; }
+  .bos strong { color: var(--murekkep); }
+
+  /* ---------- Alt ---------- */
+  footer {
+    margin-top: 32px;
+    border-top: 1px solid var(--cizgi);
+    background: rgba(251,252,254,0.95);
+  }
+  footer .kap { padding-top: 28px; padding-bottom: 48px; }
+  footer p { margin: 0 0 10px; max-width: 42em; font-size: .95rem; color: var(--soluk); }
+  footer p.ben { color: var(--murekkep); }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .giris { grid-template-columns: 1fr; padding-top: 40px; gap: 8px; }
+    .cizim { width: 150px; height: 150px; order: -1; }
+    .ust { position: static; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .ders { font-size: 1.25rem; }
+    .siniflar { flex-wrap: wrap; overflow-x: visible; row-gap: 8px; }
+    .sinif { padding: 2px 7px 0; min-width: 34px; }
+    .sinif b { font-size: 1.35rem; }
+    .konu summary { grid-template-columns: 1fr 18px; }
+    .k-durum { display: none; }
+    .raf-govde::after { margin: 0 -5px; }
+    .paylas { width: 100%; }
+    .paylas .dugme { flex: 1; justify-content: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ciz, .cizim .ucgen.ciz, .cizim .zar.ciz { animation: none; stroke-dashoffset: 0; fill-opacity: 1; }
+    .cizim .gec { animation: none; opacity: 1; }
+    .ok { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="kap giris">
+  <div>
+    <h1>Ders rafı</h1>
+    <p>Ortaokul ve lisede matematik, geometri, fen bilimleri ve biyoloji konularını sınıf sınıf burada topluyorum. Her konunun yanına zamanla kendi anlatımımı ekleyeceğim: hangi örnekle başladığımı, nereye dikkat çektiğimi, hangi soruyla pekiştirdiğimi.</p>
+    <p>Şimdilik raflar dolu, kitaplar yazılıyor.</p>
+    <p class="imza">Cüneyt İnan</p>
+  </div>
+
+  <svg class="cizim" viewBox="0 0 216 216" role="img" aria-label="Kareli kâğıtta bir parabol, bir dik üçgen ve bir hücre">
+    <path class="eksen" d="M12 120 H204 M48 204 V12" />
+    <path class="egri ciz g1" pathLength="1" d="M54 12 Q96 228 138 12" />
+    <path class="ucgen dolu ciz" pathLength="1" d="M108 204 L108 132 L204 204 Z" />
+    <path class="dik gec" d="M108 192 H120 V204" />
+    <ellipse class="zar dolu ciz" pathLength="1" cx="178" cy="54" rx="28" ry="24" />
+    <circle class="cekirdek gec" cx="184" cy="50" r="8" />
+    <circle class="ribo gec" cx="164" cy="44" r="2" />
+    <circle class="ribo gec" cx="168" cy="66" r="2" />
+    <circle class="ribo gec" cx="190" cy="68" r="2" />
+    <circle class="nokta gec" cx="96" cy="120" r="3" />
+    <text class="gec" x="98" y="112">T</text>
+    <text class="gec" x="94" y="172">3</text>
+    <text class="gec" x="152" y="200">4</text>
+    <text class="gec" x="160" y="160">5</text>
+  </svg>
+</header>
+
+<div class="ust">
+  <div class="kap">
+    <nav class="dersler" role="tablist" aria-label="Ders" id="dersler"></nav>
+    <nav class="siniflar" role="tablist" aria-label="Sınıf" id="siniflar"></nav>
+    <div class="arac">
+      <label class="arama">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="ara" type="search" autocomplete="off" aria-label="Konu ara">
+      </label>
+      <div class="paylas">
+        <button class="dugme" type="button" id="kopyala">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+          <span>Linki kopyala</span>
+        </button>
+        <a class="dugme" id="whatsapp" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
+          <span>WhatsApp'ta gönder</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="kap" id="icerik" aria-live="polite"></main>
+
+<footer>
+  <div class="kap">
+    <p>Konular 2026–2027 eğitim yılına göre dizildi. 5, 6, 7 ile 9, 10, 11. sınıflar Türkiye Yüzyılı Maarif Modeli'yle; 8 ve 12. sınıflar önceki programla okuyor. LGS soruları 8. sınıf programından geliyor. Okullar konuları farklı sırada işleyebilir; kesin sıra için okulunun yıllık planına bak. Resmî programlar: <a href="https://tymm.meb.gov.tr">tymm.meb.gov.tr</a></p>
+    <p class="ben">Özel ders için <a href="https://www.tikladers.com/ogretmen-rehberi?ogretmen=b9885a0e-4dc7-4f68-bd2d-0a8264aba7d2">Tıkladers profilime</a> bakabilirsin. Bu sayfanın kaynağı <a href="https://github.com/cuneytinann">GitHub</a>'da.</p>
+  </div>
+</footer>
+
+<script>
+/*
+  RAF VERİSİ
+  ----------
+  Ders → sınıflar → temalar (raflar) → konular (kitaplar) → alt başlıklar.
+
+  alan kodları (rengi ve etiketi belirler):
+    m matematik · g geometri · b biyoloji · f fizik · k kimya · d dünya ve evren · c çevre
+  Konu kendi alanını yazmazsa temanınkini alır.
+
+  Bir konuya anlatım eklemek için o konuya link ekle:
+    { ad: "Pisagor teoremi", alt: [...], link: "anlatimlar/pisagor.html" }
+  YouTube videosu, PDF ya da başka bir sayfa olabilir. Link varsa satırda
+  "Anlatım var" yazar ve açılınca "Anlatımı aç" bağlantısı çıkar.
+
+  Link biçimi: ?ders=matematik&sinif=10
+    ders: matematik, geometri, fen, biyoloji
+    sinif: 5–12, yks (matematik ve geometride)
+*/
+
+const ALANLAR = {
+  m: { ad: "Matematik", renk: "#2350C8" },
+  g: { ad: "Geometri", renk: "#7A3DB8" },
+  b: { ad: "Biyoloji", renk: "#0E7C66" },
+  f: { ad: "Fizik", renk: "#B45309" },
+  k: { ad: "Kimya", renk: "#BE185D" },
+  d: { ad: "Dünya ve evren", renk: "#0369A1" },
+  c: { ad: "Çevre", renk: "#4D7C0F" }
+};
+
+/* ================= MATEMATİK ================= */
+const MATEMATIK = [
+  {
+    id: "5", kademe: "Ortaokul", ad: "5. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli.",
+    temalar: [
+      { ad: "Sayılar ve nicelikler", alan: "m", konular: [
+        { ad: "Doğal sayılar", alt: ["Çok basamaklı doğal sayıları okuma ve yazma", "Basamak ve bölük", "Karşılaştırma ve sıralama"] },
+        { ad: "Doğal sayılarla işlemler", alt: ["Toplama ve çıkarma", "Çarpma ve bölme", "Gerçek yaşam problemleri"] },
+        { ad: "Kesirler", alt: ["Bileşik ve tam sayılı kesirler", "Kesirlerin farklı gösterimleri", "Kesirleri karşılaştırma"] },
+        { ad: "Ondalık gösterim ve yüzde", alt: ["Ondalık gösterim", "Yüzde", "Kesir, ondalık ve yüzde arasında geçiş"] }
+      ]},
+      { ad: "İşlemlerle cebirsel düşünme", alan: "m", konular: [
+        { ad: "Eşitlik ve işlem özellikleri", alt: ["Eşitliğin korunumu", "Değişme ve birleşme özellikleri", "Dağılma özelliği", "İşlem önceliği"] },
+        { ad: "Örüntüler", alt: ["Sayı örüntüleri", "Örüntü kuralı", "Sözel ve sembolik gösterim"] }
+      ]},
+      { ad: "Geometrik şekiller", alan: "g", konular: [
+        { ad: "Temel geometrik kavramlar", alt: ["Nokta, doğru, doğru parçası, ışın", "Açı ve açı ölçme", "Dikme ve çember"] },
+        { ad: "Çokgenler ve üçgenler", alt: ["Çokgenlerin temel özellikleri", "Üçgen oluşturma", "Araçlarla geometrik çizim"] }
+      ]},
+      { ad: "Geometrik nicelikler", alan: "g", konular: [
+        { ad: "Çevre ve alan", alt: ["Çevre uzunluğu", "Dikdörtgenin alanı", "Alan ile çevre arasındaki ilişki", "Gerçek yaşam problemleri"] }
+      ]},
+      { ad: "İstatistiksel araştırma süreci", alan: "m", konular: [
+        { ad: "Veri toplama", alt: ["Araştırma sorusu", "Kategorik veri", "Anket hazırlama"] },
+        { ad: "Grafikler", alt: ["Sıklık tablosu", "Sütun grafiği", "Daire grafiği", "Nokta grafiği"] },
+        { ad: "Yorum ve çıkarım", alt: ["Veriye dayalı sonuç çıkarma", "Hatalı ve yanlı yorumları fark etme"] }
+      ]},
+      { ad: "Veriden olasılığa", alan: "m", konular: [
+        { ad: "Olasılığa giriş", alt: ["Kesin, imkânsız, az ve çok olasılıklı olaylar", "Olasılığı 0 ile 1 arasında gösterme", "Olasılığı kesir, ondalık ve yüzdeyle ifade etme"] }
+      ]}
+    ]
+  },
+  {
+    id: "6", kademe: "Ortaokul", ad: "6. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli.",
+    temalar: [
+      { ad: "Sayılar ve nicelikler", alan: "m", konular: [
+        { ad: "Çarpanlar ve katlar", alt: ["Çarpan ve kat", "Asal sayılar ve asal çarpanlar", "Ortak bölen ve ortak kat", "Aralarında asal sayılar"] },
+        { ad: "Bölünebilme", alt: ["2, 3, 4, 5, 6, 9 ve 10 ile bölünebilme"] },
+        { ad: "Kesirlerle işlemler", alt: ["Kesir ve bölme ilişkisi", "Kesirlerle dört işlem", "Kesir problemleri", "Ondalık gösterimleri çözümleme"] },
+        { ad: "Uzunluk ölçme", alt: ["Standart uzunluk birimleri", "Uzunluk ölçme"] }
+      ]},
+      { ad: "İşlemlerle cebirsel düşünme ve değişimler", alan: "m", konular: [
+        { ad: "Cebirsel ifadeler", alt: ["Bilinmeyen ve değişken", "Terim, katsayı, sabit terim", "Örüntülerden cebirsel ifadeye"] }
+      ]},
+      { ad: "Geometrik şekiller", alan: "g", konular: [
+        { ad: "Paralel doğrular ve açılar", alt: ["Yöndeş açılar", "İç ters ve dış ters açılar", "Üçgenin açıları"] },
+        { ad: "Dörtgenler", alt: ["Yamuk, paralelkenar, eşkenar dörtgen", "Dikdörtgen ve kare", "Kenar, açı ve köşegen özellikleri"] }
+      ]},
+      { ad: "Geometrik nicelikler", alan: "g", konular: [
+        { ad: "Alan", alt: ["Uzunluk ve alan birimleri", "Paralelkenarın alanı", "Üçgenin alanı"] },
+        { ad: "Çember", alt: ["Çemberin uzunluğu", "Çap ile çember uzunluğu ilişkisi (π)", "Merkez açı ve yay uzunluğu"] }
+      ]},
+      { ad: "İstatistiksel araştırma süreci", alan: "m", konular: [
+        { ad: "Veri ve dağılım", alt: ["Kategorik ve nicel veri", "Veriyi düzenleme ve görselleştirme", "Kök-yaprak gösterimi"] },
+        { ad: "Merkezî eğilim ölçüleri", alt: ["Aritmetik ortalama", "Ortanca", "Tepe değer"] }
+      ]},
+      { ad: "Veriden olasılığa", alan: "m", konular: [
+        { ad: "Deneysel olasılık", alt: ["Deney ve çıktı", "Göreli sıklık", "Deney sonuçlarından olasılık tahmini"] }
+      ]}
+    ]
+  },
+  {
+    id: "7", kademe: "Ortaokul", ad: "7. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli. 2026–2027, bu programın 7. sınıfta uygulandığı ilk yıl.",
+    temalar: [
+      { ad: "Sayılar ve nicelikler", alan: "m", konular: [
+        { ad: "Rasyonel sayılar", alt: ["Tam sayılar ve rasyonel sayılar", "Sayı doğrusunda gösterim", "Karşılaştırma ve sıralama"] },
+        { ad: "Rasyonel sayılarla işlemler", alt: ["Dört işlem", "Problemler"] },
+        { ad: "Oran ve orantı", alt: ["Oran", "Doğru orantı", "Oran tabloları", "Gerçek yaşam problemleri"] }
+      ]},
+      { ad: "İşlemlerle cebirsel düşünme ve değişimler", alan: "m", konular: [
+        { ad: "Cebirsel ifadeler", alt: ["Toplama ve çıkarma", "Rasyonel sayıyla çarpma"] },
+        { ad: "Denklemler ve eşitsizlikler", alt: ["Doğrusal denklem kurma ve çözme", "Eşitsizlikler", "Problemler"] },
+        { ad: "Algoritmik düşünme", alt: ["Akış şemaları"] }
+      ]},
+      { ad: "Geometrik nicelikler", alan: "g", konular: [
+        { ad: "Cisimler", alt: ["Cisimlerin farklı yönlerden görünümleri", "Birim küplerle yapılar", "Dikdörtgenler prizmasının açınımı"] },
+        { ad: "Yüzey alanı ve hacim", alt: ["Dikdörtgenler prizmasının yüzey alanı ve hacmi", "Hacim birimleri, m³ ve litre"] },
+        { ad: "Alan", alt: ["Daire ve daire diliminin alanı", "Yamuk ve eşkenar dörtgenin alanı", "Şekilleri parçalayıp birleştirerek alan"] }
+      ]},
+      { ad: "Dönüşümler", alan: "g", konular: [
+        { ad: "Yansıma ve simetri", alt: ["Simetri doğrusu", "Doğruya göre yansıma"] },
+        { ad: "Geometrik çizimler", alt: ["Kenar orta dikme çizimi", "Açıortay çizimi"] }
+      ]},
+      { ad: "Geometrik şekiller", alan: "g", konular: [
+        { ad: "Üçgenin yardımcı elemanları", alt: ["Kenarortay, açıortay, yükseklik", "İkizkenar ve eşkenar üçgende yardımcı elemanlar", "Ağırlık merkezi"] }
+      ]},
+      { ad: "İstatistiksel araştırma süreci", alan: "m", konular: [
+        { ad: "Veri", alt: ["Kategorik ve sürekli nicel veri", "Anket tasarımı", "Çizgi ve nokta grafiği"] },
+        { ad: "Ölçüler", alt: ["Ortalama, ortanca, tepe değer", "Açıklık", "Ortalama mutlak sapma"] }
+      ]},
+      { ad: "Veriden olasılığa", alan: "m", konular: [
+        { ad: "Teorik olasılık", alt: ["Ayrık ve ayrık olmayan olaylar", "Eş olası olaylar", "Tümleyen olay"] }
+      ]}
+    ]
+  },
+  {
+    id: "8", kademe: "Ortaokul", ad: "8. sınıf", etiket: "LGS",
+    not: "2026–2027'de 8. sınıflar hâlâ önceki programla okuyor. LGS matematik soruları bu konulardan geliyor.",
+    temalar: [
+      { ad: "Sayılar ve işlemler", alan: "m", konular: [
+        { ad: "Çarpanlar ve katlar", alt: ["Asal çarpanlara ayırma", "EBOB ve EKOK", "Aralarında asal sayılar", "Problemler"] },
+        { ad: "Üslü ifadeler", alt: ["Tam sayıların tam sayı kuvvetleri", "Üslü ifadelerde işlemler", "10'un kuvvetleri ve bilimsel gösterim"] },
+        { ad: "Kareköklü ifadeler", alt: ["Tam kare sayılar", "Karekök tahmini", "a√b biçimi ve işlemler", "Rasyonel ve irrasyonel sayılar"] }
+      ]},
+      { ad: "Veri ve olasılık", alan: "m", konular: [
+        { ad: "Veri analizi", alt: ["Çizgi, sütun ve daire grafiği", "Grafikler arasında dönüşüm", "Grafik yorumlama"] },
+        { ad: "Basit olayların olasılığı", alt: ["Olası durumlar", "Eşit şanslı olaylar", "Kesin ve imkânsız olay", "Olasılık hesaplama"] }
+      ]},
+      { ad: "Cebir", alan: "m", konular: [
+        { ad: "Cebirsel ifadeler ve özdeşlikler", alt: ["Cebirsel ifadelerle çarpma", "İki terimin toplamının ve farkının karesi", "İki kare farkı", "Çarpanlara ayırma"] },
+        { ad: "Doğrusal denklemler", alt: ["Birinci dereceden denklemler", "Koordinat sistemi", "Doğrusal ilişkiyi tablo, denklem ve grafikle gösterme", "Eğim"] },
+        { ad: "Eşitsizlikler", alt: ["Eşitsizlik kurma", "Sayı doğrusunda gösterme", "Eşitsizlik çözme"] }
+      ]},
+      { ad: "Geometri", alan: "g", konular: [
+        { ad: "Üçgenler", alt: ["Kenarortay, açıortay, yükseklik", "Üçgen eşitsizliği", "Kenar–açı ilişkisi", "Pisagor bağıntısı"] },
+        { ad: "Eşlik ve benzerlik", alt: ["Eş ve benzer şekiller", "Benzerlik oranı", "Problemler"] },
+        { ad: "Dönüşüm geometrisi", alt: ["Öteleme", "Yansıma", "Öteleme ve yansıma birlikte"] },
+        { ad: "Geometrik cisimler", alt: ["Dik prizmalar", "Silindirin açınımı, yüzey alanı ve hacmi", "Dik piramit ve koni"] }
+      ]}
+    ]
+  },
+  {
+    id: "9", kademe: "Lise", ad: "9. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli. Yedi tema.",
+    temalar: [
+      { ad: "Sayılar", alan: "m", konular: [
+        { ad: "Üslü ifadeler", alt: ["Gerçek sayıların üslü gösterimi", "Üslü ifadelerle işlemler"] },
+        { ad: "Köklü ifadeler", alt: ["Köklü gösterim", "Köklü ifadelerle işlemler", "Üslü ve köklü gösterim arasında geçiş"] },
+        { ad: "Sayı kümeleri", alt: ["Doğal, tam, rasyonel, irrasyonel ve gerçek sayılar", "Kümeler arasındaki ilişkiler", "Gerçek sayılarda işlem özellikleri"] },
+        { ad: "Gerçek sayı aralıkları", alt: ["Açık, kapalı ve yarı açık aralıklar", "Aralıkları sayı doğrusunda gösterme", "Aralıklarda birleşim ve kesişim"] },
+        { ad: "Özdeşlikler", alt: ["İki kare farkı", "Tam kare özdeşlikleri", "Özdeşliklerle doğrulama ve muhakeme"] }
+      ]},
+      { ad: "Nicelikler ve değişimler", alan: "m", konular: [
+        { ad: "Fonksiyon kavramı", alt: ["Bağımlı ve bağımsız değişken", "Tanım ve değer kümesi", "Tablo, grafik ve cebirsel gösterim"] },
+        { ad: "Doğrusal fonksiyonlar", alt: ["Doğrusal referans fonksiyon f(x) = x", "Doğrusal fonksiyonların grafikleri", "Gerçek yaşam durumlarını modelleme"] },
+        { ad: "Fonksiyonların nitel özellikleri", alt: ["Artan ve azalan aralıklar", "Fonksiyonun sıfırları", "İşaret incelemesi"] },
+        { ad: "Mutlak değer fonksiyonu", alt: ["Mutlak değer kavramı", "Mutlak değer fonksiyonunun grafiği"] },
+        { ad: "Doğrusal denklem ve eşitsizlikler", alt: ["Doğrusal denklemler", "Doğrusal eşitsizlikler", "Çözümü grafikte yorumlama"] }
+      ]},
+      { ad: "Geometrik şekiller", alan: "g", konular: [
+        { ad: "Üçgende açılar", alt: ["İç ve dış açılar", "İç açıların toplamı", "Dış açı özellikleri"] },
+        { ad: "Açı–kenar ilişkileri", alt: ["Büyük açı karşısında uzun kenar", "Üçgen eşitsizliği", "Üçgen oluşabilme koşulu"] },
+        { ad: "Geometrik ispat", alt: ["Geometrik doğrulama", "Adım adım ispat yazma"] }
+      ]},
+      { ad: "Eşlik ve benzerlik", alan: "g", konular: [
+        { ad: "Geometrik dönüşümler", alt: ["Öteleme", "Yansıma", "Dönme"] },
+        { ad: "Eşlik", alt: ["Eş şekiller", "Üçgenlerde eşlik koşulları"] },
+        { ad: "Benzerlik", alt: ["Üçgenlerde benzerlik koşulları", "Benzerlik oranı", "Benzer üçgen oluşturma"] },
+        { ad: "Tales, Öklid ve Pisagor", alt: ["Tales teoremi", "Öklid bağıntıları", "Pisagor teoremi", "Teoremlerin ispatı"] }
+      ]},
+      { ad: "Algoritma ve bilişim", alan: "m", konular: [
+        { ad: "Algoritma", alt: ["Algoritma kavramı", "Problem çözme adımları", "Sayılarla ilgili algoritmalar", "Bir algoritmanın doğruluğunu sınama"] },
+        { ad: "Mantık", alt: ["Mantıksal ifadeler", "Ve, veya, değil bağlaçları", "Koşullu ifadeler", "Niceleyiciler: her, bazı"] }
+      ]},
+      { ad: "İstatistiksel araştırma süreci", alan: "m", konular: [
+        { ad: "Araştırma süreci", alt: ["Araştırma sorusu yazma", "Veri toplama planı", "Veriyi analize hazırlama"] },
+        { ad: "Grafikler", alt: ["Nokta grafiği", "Histogram", "Kutu grafiği"] },
+        { ad: "Merkezî eğilim ölçüleri", alt: ["Aritmetik ortalama", "Ortanca (medyan)", "Tepe değer (mod)"] },
+        { ad: "Yayılım ölçüleri", alt: ["Açıklık", "Çeyrekler açıklığı", "Standart sapma"] },
+        { ad: "Yorum ve çıkarım", alt: ["Veriden çıkarım yapma", "İstatistiksel tahmin", "Sonuçları eleştirel değerlendirme"] }
+      ]},
+      { ad: "Veriden olasılığa", alan: "m", konular: [
+        { ad: "Temel kavramlar", alt: ["Deney ve çıktı", "Örnek uzay", "Olay"] },
+        { ad: "Deneysel ve teorik olasılık", alt: ["Göreli sıklık", "Deney sayısı arttıkça ne değişir", "İki olasılığı karşılaştırma"] },
+        { ad: "Olası durumları listeleme", alt: ["Sistematik listeleme", "Tablo ile gösterim", "Ağaç şeması"] }
+      ]}
+    ]
+  },
+  {
+    id: "10", kademe: "Lise", ad: "10. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli. Yedi tema.",
+    temalar: [
+      { ad: "Geometrik şekiller", alan: "g", konular: [
+        { ad: "Dik üçgende trigonometri", alt: ["Sinüs, kosinüs, tanjant, kotanjant oranları", "30°, 45°, 60° açılarının oranları", "Temel trigonometrik özdeşlikler"] },
+        { ad: "Üçgenin yardımcı elemanları", alt: ["Kenarortay", "Açıortay", "Yükseklik"] },
+        { ad: "Üçgende alan", alt: ["Taban ve yükseklikle alan", "İki kenar ve aradaki açıyla alan"] },
+        { ad: "Sinüs ve kosinüs teoremleri", alt: ["Sinüs teoremi", "Kosinüs teoremi", "Üçgen çözme problemleri"] }
+      ]},
+      { ad: "İstatistiksel araştırma süreci", alan: "m", konular: [
+        { ad: "İki kategorik değişkenli veri", alt: ["Araştırma sorusu ve veri toplama", "İki yönlü tablolar"] },
+        { ad: "Sıklıklar ve grafikler", alt: ["Göreli sıklık", "Koşullu göreli sıklık", "Sütun grafikleri"] },
+        { ad: "Yorum ve çıkarım", alt: ["Veriyi analiz edip yorumlama", "Çıkarımları değerlendirme"] }
+      ]},
+      { ad: "Sayılar", alan: "m", konular: [
+        { ad: "Asal sayılar ve bölenler", alt: ["Asal sayılar", "Asal çarpanlara ayırma", "Bir doğal sayının bölenleri"] },
+        { ad: "Bölünebilme", alt: ["Bölünebilme kuralları", "Kalan problemleri"] },
+        { ad: "EBOB ve EKOK", alt: ["EBOB", "EKOK", "EBOB ile EKOK arasındaki ilişki", "Problemler"] }
+      ]},
+      { ad: "Nicelikler ve değişimler", alan: "m", konular: [
+        { ad: "Karesel fonksiyonlar", alt: ["Parabol ve grafiği", "Tepe noktası ve simetri ekseni", "İkinci dereceden denklemler"] },
+        { ad: "Karekök ve rasyonel fonksiyonlar", alt: ["Karekök fonksiyonu", "Rasyonel fonksiyonlar", "Grafiklerinin incelenmesi"] },
+        { ad: "Fonksiyon dönüşümleri", alt: ["Öteleme", "Yansıma", "Grafikten fonksiyon okuma"] },
+        { ad: "Ters fonksiyon", alt: ["Ters fonksiyon kavramı", "Doğrusal, karesel, karekök ve rasyonel fonksiyonların tersi"] },
+        { ad: "Fonksiyonlarla denklem ve eşitsizlik", alt: ["Denklemler", "Eşitsizlikler", "Gerçek yaşam modelleme"] }
+      ]},
+      { ad: "Sayma, algoritma ve bilişim", alan: "m", konular: [
+        { ad: "Sayma", alt: ["Toplama ve çarpma yoluyla sayma", "Sıralama gerektiren durumlar (permütasyon)", "Seçme gerektiren durumlar (kombinasyon)"] },
+        { ad: "Algoritma", alt: ["Doğal dil ile algoritma", "Akış şemaları", "İşlemlerin algoritmik gösterimi"] }
+      ]},
+      { ad: "Analitik inceleme", alan: "g", konular: [
+        { ad: "Koordinat düzlemi", alt: ["Dik koordinat sistemi", "İki nokta arası uzaklık", "Doğru parçasını belli oranda bölen nokta"] },
+        { ad: "Doğrunun analitiği", alt: ["Eğim ve eğim açısı", "Doğru denklemi", "Paralel ve kesişen doğrular"] }
+      ]},
+      { ad: "Veriden olasılığa", alan: "m", konular: [
+        { ad: "Koşullu olasılık", alt: ["Koşullu olasılık", "Bağımlı ve bağımsız olaylar"] },
+        { ad: "Bayes teoremi", alt: ["Bayes teoremi", "Gerçek yaşam problemleri"] }
+      ]}
+    ]
+  },
+  {
+    id: "11", kademe: "Lise", ad: "11. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli. 2026–2027, bu programın 11. sınıfta uygulandığı ilk yıl.",
+    temalar: [
+      { ad: "İstatistiksel araştırma süreci", alan: "m", konular: [
+        { ad: "İki nicel değişkenli veri", alt: ["Tablo ile gösterim", "Serpme (saçılım) diyagramı"] },
+        { ad: "İlişki ve korelasyon", alt: ["Değişkenler arasındaki ilişki", "Bölgelere göre sayım oranı", "Korelasyon katsayısı"] },
+        { ad: "Yorum ve çıkarım", alt: ["Analiz ve yorum", "Başkalarının verilerini inceleme"] }
+      ]},
+      { ad: "Geometrik şekiller", alan: "g", konular: [
+        { ad: "Dörtgenler", alt: ["Kenar ve açı özellikleri", "Köşegen ve simetri", "Alan"] },
+        { ad: "Özel dörtgenler", alt: ["Yamuk", "Paralelkenar", "Eşkenar dörtgen", "Dikdörtgen ve kare", "Deltoid", "Özel dörtgenler arasındaki ilişkiler"] },
+        { ad: "Çokgenler", alt: ["Çokgenlerin sınıflandırılması", "Dışbükey çokgenler", "Açı, köşegen ve alan"] }
+      ]},
+      { ad: "Trigonometrik fonksiyonlar", alan: "m", konular: [
+        { ad: "Açı ölçüleri", alt: ["Yönlü açı", "Derece ve radyan", "Esas ölçü"] },
+        { ad: "Birim çember", alt: ["Birim çember", "Sinüs, kosinüs, tanjant, kotanjant fonksiyonları"] },
+        { ad: "Grafik ve periyot", alt: ["Trigonometrik fonksiyonların grafikleri", "Periyot", "Grafik dönüşümleri"] },
+        { ad: "Trigonometrik denklemler", alt: ["Denklemler", "Problemler"] }
+      ]},
+      { ad: "Üstel ve logaritmik fonksiyonlar", alan: "m", konular: [
+        { ad: "Üstel fonksiyon", alt: ["Tanım ve grafik", "Nitel özellikler", "Dönüşümler"] },
+        { ad: "Logaritma fonksiyonu", alt: ["Üstel fonksiyonun tersi olarak logaritma", "e sayısı ve doğal logaritma", "Grafik"] },
+        { ad: "Logaritmanın işlem özellikleri", alt: ["İşlem özellikleri", "Taban değiştirme"] },
+        { ad: "Üstel ve logaritmik denklemler", alt: ["Denklemler", "Eşitsizlikler", "Problemler"] }
+      ]},
+      { ad: "Bileşke fonksiyon ve fonksiyonlarda işlemler", alan: "m", konular: [
+        { ad: "Bileşke fonksiyon", alt: ["Cebirsel gösterim", "Grafiksel gösterim", "Nitel özellikler"] },
+        { ad: "Fonksiyonlarda dört işlem", alt: ["Toplama ve çıkarma", "Çarpma ve bölme", "Tanımlı olma koşulları"] }
+      ]}
+    ]
+  },
+  {
+    id: "12", kademe: "Lise", ad: "12. sınıf",
+    not: "2026–2027'de 12. sınıflar hâlâ 2018 programıyla okuyor ve 2027 YKS'ye bu programla giriyor.",
+    temalar: [
+      { ad: "Üstel ve logaritmik fonksiyonlar", alan: "m", konular: [
+        { ad: "Üstel fonksiyon", alt: ["Tanım ve grafik", "Üstel modelleme"] },
+        { ad: "Logaritma fonksiyonu", alt: ["Logaritma tanımı", "İşlem özellikleri", "Grafik"] },
+        { ad: "Denklem ve eşitsizlikler", alt: ["Üstel denklemler", "Logaritmik denklemler", "Eşitsizlikler"] }
+      ]},
+      { ad: "Diziler", alan: "m", konular: [
+        { ad: "Gerçek sayı dizileri", alt: ["Dizi kavramı", "Aritmetik dizi", "Geometrik dizi"] }
+      ]},
+      { ad: "Trigonometri", alan: "m", konular: [
+        { ad: "Toplam–fark ve iki kat açı formülleri", alt: ["Toplam ve fark formülleri", "İki kat açı formülleri"] },
+        { ad: "Trigonometrik denklemler", alt: ["Temel denklemler", "Çözüm kümesi bulma"] }
+      ]},
+      { ad: "Dönüşümler", alan: "g", konular: [
+        { ad: "Analitik düzlemde dönüşümler", alt: ["Öteleme", "Yansıma", "Dönme"] }
+      ]},
+      { ad: "Türev", alan: "m", konular: [
+        { ad: "Limit ve süreklilik", alt: ["Soldan ve sağdan limit", "Limit özellikleri", "Süreklilik"] },
+        { ad: "Anlık değişim oranı ve türev", alt: ["Ortalama ve anlık değişim", "Türev kuralları", "Zincir kuralı"] },
+        { ad: "Türevin uygulamaları", alt: ["Artan ve azalan aralıklar", "Maksimum ve minimum", "Grafik çizimi", "Optimizasyon problemleri"] }
+      ]},
+      { ad: "İntegral", alan: "m", konular: [
+        { ad: "Belirsiz integral", alt: ["Temel integral kuralları", "Değişken değiştirme"] },
+        { ad: "Belirli integral ve uygulamaları", alt: ["Riemann toplamı", "Belirli integralin özellikleri", "Eğri altında ve eğriler arasında alan"] }
+      ]},
+      { ad: "Analitik geometri", alan: "g", konular: [
+        { ad: "Çemberin analitik incelenmesi", alt: ["Çember denklemi", "Merkez ve yarıçap", "Doğru ile çemberin durumu"] }
+      ]}
+    ]
+  },
+  {
+    id: "yks", kademe: "Lise", ad: "YKS tekrarı", kisa: "YKS", etiket: "tekrar",
+    not: "12. sınıflar için TYT ve AYT'de önceki yıllardan gelen konular. Trigonometri, logaritma, diziler, türev ve integral 12. sınıf sekmesinde.",
+    temalar: [
+      { ad: "TYT temel matematik", alan: "m", konular: [
+        { ad: "Sayılar", alt: ["Temel kavramlar", "Sayı basamakları", "Bölme ve bölünebilme", "EBOB ve EKOK", "Rasyonel sayılar"] },
+        { ad: "Cebir temelleri", alt: ["Basit eşitsizlikler", "Mutlak değer", "Üslü ve köklü sayılar", "Çarpanlara ayırma", "Oran ve orantı"] },
+        { ad: "Problemler", alt: ["Sayı ve kesir", "Yaş", "Yüzde, kâr ve zarar", "Karışım", "Hareket", "İşçi ve havuz"] },
+        { ad: "Kümeler ve mantık", alt: ["Kümeler", "Önermeler ve bağlaçlar"] },
+        { ad: "Sayma, olasılık ve veri", alt: ["Permütasyon ve kombinasyon", "Olasılık", "Veri ve istatistik"] }
+      ]},
+      { ad: "AYT matematik", alan: "m", konular: [
+        { ad: "Fonksiyonlar", alt: ["Bileşke ve ters fonksiyon", "Grafik okuma"] },
+        { ad: "Polinomlar", alt: ["Polinom kavramı", "Polinomlarda bölme ve kalan", "Çarpanlara ayırma"] },
+        { ad: "İkinci dereceden denklemler", alt: ["Kökler ve katsayılar", "Diskriminant"] },
+        { ad: "Parabol ve eşitsizlikler", alt: ["Parabol grafiği", "İkinci dereceden eşitsizlikler"] },
+        { ad: "Binom açılımı", alt: ["Binom katsayıları", "Genel terim"] }
+      ]},
+      { ad: "Geometri", alan: "g", konular: [
+        { ad: "Üçgenler", alt: ["Doğruda ve üçgende açılar", "Özel üçgenler", "Açıortay ve kenarortay", "Benzerlik", "Üçgende alan"] },
+        { ad: "Çokgenler ve dörtgenler", alt: ["Çokgenler", "Paralelkenar, yamuk, deltoid", "Dikdörtgen ve kare"] },
+        { ad: "Çember ve daire", alt: ["Çemberde açılar", "Çemberde uzunluk", "Dairenin alanı"] },
+        { ad: "Katı cisimler", alt: ["Prizmalar", "Piramitler", "Silindir, koni ve küre"] },
+        { ad: "Analitik geometri", alt: ["Noktanın analitiği", "Doğrunun analitiği", "Çemberin analitiği"] }
+      ]}
+    ]
+  }
+];
+
+/* ================= FEN BİLİMLERİ ================= */
+const FEN = [
+  {
+    id: "5", kademe: "Ortaokul", ad: "5. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli. Yedi ünite.",
+    temalar: [
+      { ad: "Gökyüzündeki komşularımız ve biz", alan: "d", konular: [
+        { ad: "Güneş ve Ay", alt: ["Güneş'in yapısı ve dönme hareketi", "Ay'ın hareketleri", "Ay'ın evreleri"] },
+        { ad: "Güneş, Dünya ve Ay", alt: ["Büyüklüklerin karşılaştırılması", "Hareket ilişkileri", "Model oluşturma"] }
+      ]},
+      { ad: "Kuvveti tanıyalım", alan: "f", konular: [
+        { ad: "Kuvvet", alt: ["Kuvvetin büyüklüğü ve yönü", "Dinamometre ile ölçme", "Kuvvetin cisimlere etkileri"] },
+        { ad: "Sürtünme kuvveti", alt: ["Sürtünmenin etkileri", "Günlük yaşamda sürtünme"] }
+      ]},
+      { ad: "Canlıların yapısına yolculuk", alan: "b", konular: [
+        { ad: "Hücre", alt: ["Bitki ve hayvan hücresi", "Hücre zarı, sitoplazma, çekirdek"] },
+        { ad: "Hücreden organizmaya", alt: ["Hücre, doku, organ, sistem, organizma"] }
+      ]},
+      { ad: "Işığın dünyası", alan: "f", konular: [
+        { ad: "Işığın yayılması", alt: ["Işık kaynakları", "Doğrusal yayılma"] },
+        { ad: "Işık ve madde", alt: ["Saydam, yarı saydam, opak", "Gölge oluşumu", "Gölge boyunu etkileyen değişkenler"] }
+      ]},
+      { ad: "Maddenin doğası", alan: "k", konular: [
+        { ad: "Maddenin hâlleri", alt: ["Tanecikli yapı", "Katı, sıvı, gaz"] },
+        { ad: "Hâl değişimleri", alt: ["Erime, donma, buharlaşma, yoğuşma", "Süblimleşme ve kırağılaşma"] },
+        { ad: "Isı ve sıcaklık", alt: ["Isı ile sıcaklık farkı", "Isının maddeye etkisi"] },
+        { ad: "Saf madde ve karışımlar", alt: ["Karışımlar", "Karışımları ayırma yöntemleri"] }
+      ]},
+      { ad: "Yaşamımızdaki elektrik", alan: "f", konular: [
+        { ad: "Basit elektrik devresi", alt: ["Pil, ampul, anahtar, kablo", "Devre şeması", "Ampul parlaklığı"] }
+      ]},
+      { ad: "Sürdürülebilir yaşam ve geri dönüşüm", alan: "c", konular: [
+        { ad: "Kaynaklar ve atıklar", alt: ["Doğal kaynakların bilinçli kullanımı", "Atık türleri ve ayrıştırma", "Geri dönüşüm"] }
+      ]}
+    ]
+  },
+  {
+    id: "6", kademe: "Ortaokul", ad: "6. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli. Yedi ünite.",
+    temalar: [
+      { ad: "Güneş sistemi ve tutulmalar", alan: "d", konular: [
+        { ad: "Güneş sistemi", alt: ["Gezegenler ve özellikleri", "Asteroit, meteor, meteorit"] },
+        { ad: "Tutulmalar", alt: ["Güneş tutulması", "Ay tutulması"] }
+      ]},
+      { ad: "Kuvvetin etkisinde hareket", alan: "f", konular: [
+        { ad: "Bileşke kuvvet", alt: ["Dengelenmiş ve dengelenmemiş kuvvetler", "Dengeleyici kuvvet"] },
+        { ad: "Sürat ve hız", alt: ["Alınan yol ve yer değiştirme", "Sürat ve hız", "Sabit hızlı hareket"] }
+      ]},
+      { ad: "Canlılarda sistemler", alan: "b", konular: [
+        { ad: "Üreme, büyüme ve gelişme", alt: ["Eşeyli ve eşeysiz üreme", "Bitkilerde üreme ve çimlenme", "Hayvanlarda üreme"] },
+        { ad: "Denetleyici ve düzenleyici sistemler", alt: ["Sinir sistemi", "İç salgı bezleri ve hormonlar", "Ergenlik dönemi değişimleri"] }
+      ]},
+      { ad: "Işığın yansıması ve renkler", alan: "f", konular: [
+        { ad: "Yansıma", alt: ["Düzgün ve dağınık yansıma", "Gelme ve yansıma açısı", "Düz, çukur ve tümsek ayna"] },
+        { ad: "Renkler", alt: ["Işığın soğurulması", "Beyaz ışık ve renkler", "Cisimlerin renkli görünmesi"] }
+      ]},
+      { ad: "Maddenin ayırt edici özellikleri", alan: "k", konular: [
+        { ad: "Genleşme ve büzülme", alt: ["Genleşme", "Büzülme"] },
+        { ad: "Erime, donma ve kaynama noktası", alt: ["Ayırt edici özellik olarak hâl değişim sıcaklıkları"] },
+        { ad: "Yoğunluk", alt: ["Kütle–hacim ilişkisi", "Yoğunluk hesaplama", "Suyun yoğunluğu ve canlılar"] }
+      ]},
+      { ad: "Elektriğin iletimi ve direnç", alan: "f", konular: [
+        { ad: "İletken ve yalıtkanlar", alt: ["İletken maddeler", "Yalıtkan maddeler"] },
+        { ad: "Direnç", alt: ["Direnci etkileyen etkenler", "Ampul parlaklığı", "Reosta"] }
+      ]},
+      { ad: "Sürdürülebilir yaşam ve etkileşim", alan: "c", konular: [
+        { ad: "Biyoçeşitlilik", alt: ["Biyoçeşitliliğin önemi", "Tehdit eden etkenler"] },
+        { ad: "İnsan ve çevre", alt: ["Çevre sorunları", "Yakıtların etkileri", "Çözüm önerileri"] }
+      ]}
+    ]
+  },
+  {
+    id: "7", kademe: "Ortaokul", ad: "7. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli. 2026–2027, bu programın 7. sınıfta uygulandığı ilk yıl.",
+    temalar: [
+      { ad: "Uzay çağı", alan: "d", konular: [
+        { ad: "Uzay araştırmaları", alt: ["Teleskoplar, uydular, sondalar, istasyonlar", "Uzay kirliliği"] },
+        { ad: "Yıldızlar ve galaksiler", alt: ["Yıldızların oluşumu ve yaşamı", "Galaksi ve evren"] }
+      ]},
+      { ad: "Kuvvet ve enerjiyi keşfedelim", alan: "f", konular: [
+        { ad: "İş ve enerji", alt: ["Fiziksel anlamda iş", "Kinetik ve potansiyel enerji", "Esneklik potansiyel enerjisi"] },
+        { ad: "Enerji dönüşümleri", alt: ["Enerjinin korunumu", "Sürtünme ve ısı enerjisi"] }
+      ]},
+      { ad: "Vücudumuzdaki sistemler", alan: "b", konular: [
+        { ad: "Sindirim sistemi", alt: ["Yapı ve organlar", "Sindirim süreci"] },
+        { ad: "Dolaşım sistemi", alt: ["Kalp ve damarlar", "Kan ve kan hücreleri"] },
+        { ad: "Solunum ve boşaltım sistemi", alt: ["Solunum sistemi", "Boşaltım sistemi"] },
+        { ad: "Sistemlerin sağlığı", alt: ["Kan ve organ bağışı", "Bağımlılık ve sağlığa etkileri"] }
+      ]},
+      { ad: "Işığın kırılması ve mercekler", alan: "f", konular: [
+        { ad: "Kırılma", alt: ["Gelme ve kırılma açısı", "Farklı ortamlarda ışığın yolu"] },
+        { ad: "Mercekler", alt: ["İnce ve kalın kenarlı mercekler", "Odak noktası", "Kullanım alanları"] }
+      ]},
+      { ad: "Maddenin doğasına yolculuk", alan: "k", konular: [
+        { ad: "Atom", alt: ["Proton, nötron, elektron"] },
+        { ad: "Element, bileşik, karışım", alt: ["Saf ve saf olmayan madde", "Semboller ve formüller"] },
+        { ad: "Çözünme ve ayırma", alt: ["Çözünmeyi etkileyen etkenler", "Karışımları ayırma teknikleri"] }
+      ]},
+      { ad: "Elektriklenme", alan: "f", konular: [
+        { ad: "Elektrik yükleri", alt: ["Pozitif, negatif, nötr cisimler", "Sürtünme, dokunma, etki ile elektriklenme", "Elektroskop"] }
+      ]},
+      { ad: "Sürdürülebilir yaşam ve enerji", alan: "c", konular: [
+        { ad: "Besin zinciri ve enerji", alt: ["Besin zinciri", "Canlılar arasında enerji aktarımı"] },
+        { ad: "Kaynakların korunması", alt: ["Su tasarrufu ve atık su", "Su ayak izi"] }
+      ]}
+    ]
+  },
+  {
+    id: "8", kademe: "Ortaokul", ad: "8. sınıf", etiket: "LGS",
+    not: "2026–2027'de 8. sınıflar hâlâ önceki programla okuyor. LGS fen soruları bu ünitelerden geliyor.",
+    temalar: [
+      { ad: "Mevsimler ve iklim", alan: "d", konular: [
+        { ad: "Mevsimlerin oluşumu", alt: ["Dünya'nın eksen eğikliği", "Güneş ışınlarının geliş açısı"] },
+        { ad: "İklim ve hava hareketleri", alt: ["İklim ve hava durumu farkı", "Rüzgârın oluşumu"] }
+      ]},
+      { ad: "DNA ve genetik kod", alan: "b", konular: [
+        { ad: "DNA ve genetik kod", alt: ["Nükleotit, gen, kromozom", "DNA'nın eşlenmesi"] },
+        { ad: "Kalıtım", alt: ["Baskın ve çekinik özellikler", "Çaprazlama"] },
+        { ad: "Mutasyon ve modifikasyon", alt: ["Mutasyon", "Modifikasyon"] },
+        { ad: "Adaptasyon ve biyoteknoloji", alt: ["Çevreye uyum", "Biyoteknoloji uygulamaları"] }
+      ]},
+      { ad: "Basınç", alan: "f", konular: [
+        { ad: "Basınç", alt: ["Katı basıncı", "Sıvı basıncı", "Gaz basıncı"] }
+      ]},
+      { ad: "Madde ve endüstri", alan: "k", konular: [
+        { ad: "Periyodik sistem", alt: ["Metal, ametal, yarı metal, soy gaz"] },
+        { ad: "Fiziksel ve kimyasal değişimler", alt: ["Fiziksel değişim", "Kimyasal değişim"] },
+        { ad: "Kimyasal tepkimeler", alt: ["Tepkimelerde kütlenin korunumu"] },
+        { ad: "Asitler ve bazlar", alt: ["Asit ve baz özellikleri", "pH", "Asit–baz tepkimeleri"] }
+      ]},
+      { ad: "Basit makineler", alan: "f", konular: [
+        { ad: "Basit makineler", alt: ["Kaldıraç", "Makara", "Eğik düzlem", "Çıkrık, dişli, kasnak"] }
+      ]},
+      { ad: "Enerji dönüşümleri ve çevre bilimi", alan: "b", konular: [
+        { ad: "Besin zinciri ve enerji akışı", alt: ["Üretici, tüketici, ayrıştırıcı", "Enerji akışı"] },
+        { ad: "Enerji dönüşümleri", alt: ["Fotosentez", "Solunum"] },
+        { ad: "Madde döngüleri ve çevre sorunları", alt: ["Su, karbon, azot döngüsü", "Çevre sorunları"] },
+        { ad: "Sürdürülebilir kalkınma", alt: ["Kaynakların korunması"] }
+      ]},
+      { ad: "Elektrik yükleri ve elektrik enerjisi", alan: "f", konular: [
+        { ad: "Elektrik yükleri ve elektriklenme", alt: ["Elektriklenme çeşitleri", "Topraklama"] },
+        { ad: "Elektrik enerjisinin dönüşümü", alt: ["Elektrik enerjisinin ısı, ışık ve hareket enerjisine dönüşümü", "Bilinçli tüketim"] }
+      ]}
+    ]
+  }
+];
+
+/* ================= BİYOLOJİ ================= */
+const BIYOLOJI = [
+  {
+    id: "9", kademe: "Lise", ad: "9. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli. İki tema: Yaşam ve Organizasyon.",
+    temalar: [
+      { ad: "Yaşam", alan: "b", konular: [
+        { ad: "Yaşam bilimi: biyoloji", alt: ["Biyolojinin önemi ve dönüm noktaları", "Bilimin doğası ve bilimsel araştırma", "Bilim etiği"] },
+        { ad: "Canlıların ortak özellikleri", alt: ["Hücresel yapı ve organizasyon", "Beslenme, metabolizma, boşaltım", "Uyarılara tepki ve homeostazi", "Üreme, varyasyon ve adaptasyon"] },
+        { ad: "İnorganik moleküller", alt: ["Su", "Mineraller"] },
+        { ad: "Karbohidratlar", alt: ["Monosakkaritler", "Disakkaritler", "Polisakkaritler"] },
+        { ad: "Lipitler", alt: ["Yağ asitleri ve trigliseritler", "Fosfolipitler", "Steroitler"] },
+        { ad: "Proteinler ve enzimler", alt: ["Amino asitlerin yapısı", "Enzim–substrat ilişkisi", "Enzim aktivitesini etkileyen faktörler"] },
+        { ad: "Nükleik asitler ve vitaminler", alt: ["DNA ve RNA'nın yapısı", "Yağda ve suda çözünen vitaminler"] }
+      ]},
+      { ad: "Organizasyon", alan: "b", konular: [
+        { ad: "Hücre", alt: ["Prokaryot ve ökaryot hücre", "Hücre zarı ve sitoplazma", "Organeller ve çekirdek"] },
+        { ad: "Hücre zarından madde geçişi", alt: ["Difüzyon ve ozmoz", "Aktif taşıma", "Endositoz ve ekzositoz"] },
+        { ad: "Sınıflandırma", alt: ["Linne ve ikili adlandırma", "Sınıflandırma kategorileri"] },
+        { ad: "Üç üst âlem ve biyoçeşitlilik", alt: ["Bakteriler ve arkeler", "Ökaryotlar: protistler, bitkiler, mantarlar, hayvanlar", "Biyoçeşitlilik"] }
+      ]}
+    ]
+  },
+  {
+    id: "10", kademe: "Lise", ad: "10. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli. İki tema: Enerji ve Ekoloji.",
+    temalar: [
+      { ad: "Enerji", alan: "b", konular: [
+        { ad: "Metabolizma ve enerji", alt: ["Enerjinin canlılar için önemi", "Metabolizma"] },
+        { ad: "Fotosentez ve kemosentez", alt: ["Fotosentez", "Fotosentezi etkileyen faktörler", "Kemosentez"] },
+        { ad: "Hücresel solunum", alt: ["Oksijenli solunum", "Fermantasyon"] },
+        { ad: "Sindirim", alt: ["Sindirim çeşitleri", "İnsanda sindirim", "Emilim ve taşınma"] }
+      ]},
+      { ad: "Ekoloji", alan: "b", konular: [
+        { ad: "Ekosistem", alt: ["Canlı ve cansız bileşenler", "Popülasyon, komünite, ekosistem", "Tür içi ve türler arası etkileşimler", "Süksesyon"] },
+        { ad: "Madde ve enerji akışı", alt: ["Besin zinciri ve besin ağı", "Ekolojik piramitler", "Biyolojik birikim"] },
+        { ad: "Madde döngüleri", alt: ["Su döngüsü", "Karbon döngüsü", "Azot döngüsü"] },
+        { ad: "Ekolojik sürdürülebilirlik", alt: ["Habitat kaybı ve kirlilik", "Biyoçeşitlilik kaybı", "Ekolojik ayak izi ve atık yönetimi"] }
+      ]}
+    ]
+  },
+  {
+    id: "11", kademe: "Lise", ad: "11. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli. İki tema: Tepki ve Homeostazi. 2026–2027, bu programın 11. sınıfta uygulandığı ilk yıl.",
+    temalar: [
+      { ad: "Tepki", alan: "b", konular: [
+        { ad: "Bitkilerde tepki", alt: ["Bitkisel hormonlar", "Tropizma", "Nasti"] },
+        { ad: "Sinir sistemi", alt: ["Reseptörler ve uyaranlar", "Nöron yapısı ve sinyal iletimi", "Sinaps", "İnsan sinir sistemi ve refleksler"] },
+        { ad: "Duyu organları", alt: ["Duyu organları", "Uyarıların yorumlanması"] },
+        { ad: "Destek ve hareket", alt: ["Kemik, eklem ve kas", "Kasılma mekanizması"] },
+        { ad: "Bağışıklık", alt: ["Doğal ve kazanılmış bağışıklık", "Aktif ve pasif bağışıklık", "Alerji"] }
+      ]},
+      { ad: "Homeostazi", alan: "b", konular: [
+        { ad: "Homeostazi", alt: ["Pozitif ve negatif geri bildirim", "Sinir sistemi ve homeostazi"] },
+        { ad: "Endokrin sistem", alt: ["Hipofiz, tiroit, paratiroit", "Pankreas ve böbrek üstü bezleri", "Eşey bezleri"] },
+        { ad: "Dolaşım, solunum ve boşaltım", alt: ["Dolaşım sistemi ve homeostazi", "Solunum sistemi ve homeostazi", "Boşaltım sistemi ve homeostazi"] },
+        { ad: "Homeostazi bozulunca", alt: ["Diabetes mellitus ve insipidus", "Kan basıncı anormallikleri", "Obezite"] }
+      ]}
+    ]
+  },
+  {
+    id: "12", kademe: "Lise", ad: "12. sınıf",
+    not: "2026–2027'de 12. sınıflar hâlâ 2018 programıyla okuyor ve 2027 YKS'ye bu programla giriyor.",
+    temalar: [
+      { ad: "Genden proteine", alan: "b", konular: [
+        { ad: "Nükleik asitler", alt: ["DNA'nın yapısı ve kendini eşlemesi", "RNA çeşitleri"] },
+        { ad: "Protein sentezi", alt: ["Genetik şifre", "Transkripsiyon", "Translasyon"] },
+        { ad: "Genetik mühendisliği ve biyoteknoloji", alt: ["Genetiği değiştirilmiş organizmalar", "Klonlama", "Gen tedavisi"] }
+      ]},
+      { ad: "Canlılarda enerji dönüşümleri", alan: "b", konular: [
+        { ad: "ATP", alt: ["ATP'nin yapısı", "Canlılar için önemi"] },
+        { ad: "Fotosentez ve kemosentez", alt: ["Fotosentez reaksiyonları", "Fotosentez hızını etkileyen faktörler", "Kemosentez"] },
+        { ad: "Hücresel solunum", alt: ["Oksijenli solunum", "Fermantasyon"] }
+      ]},
+      { ad: "Bitki biyolojisi", alan: "b", konular: [
+        { ad: "Bitkilerin yapısı", alt: ["Bitkisel dokular", "Kök, gövde, yaprak"] },
+        { ad: "Bitkilerde madde taşınması", alt: ["Su ve mineral taşınması", "Organik madde taşınması"] },
+        { ad: "Bitkilerde eşeyli üreme", alt: ["Çiçeğin yapısı", "Tozlaşma ve döllenme", "Tohum, meyve ve çimlenme"] }
+      ]},
+      { ad: "Canlılar ve çevre", alan: "b", konular: [
+        { ad: "Canlılar ve çevre", alt: ["Çevre şartlarının genetik değişimlere etkisi"] }
+      ]}
+    ]
+  }
+];
+
+const DERSLER = [
+  { id: "matematik", ad: "Matematik", veri: MATEMATIK },
+  { id: "geometri",  ad: "Geometri",  veri: MATEMATIK, suz: "g" },
+  { id: "fen",       ad: "Fen Bilimleri", veri: FEN },
+  { id: "biyoloji",  ad: "Biyoloji",  veri: BIYOLOJI }
+];
+
+/* ---------- yardımcılar ---------- */
+const TR = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u" };
+// Harf sayısını korur: "Üçgen" → "ucgen". Böylece eşleşme yeri aynı kalır.
+const katla = s => s.toLocaleLowerCase("tr").replace(/[çğıöşüâîû]/g, h => TR[h]);
+const kac = s => String(s).replace(/[&<>"']/g, h => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[h]));
+
+// Önizlemede ikinci maddeden sonrası küçük harfle başlasın; özel adlar ve kısaltmalar olduğu gibi kalsın.
+const OZEL_AD = /^(Tales|Öklid|Pisagor|Bayes|Riemann|Linne|Güneş|Ay'|Dünya|DNA|RNA|ATP|EBOB|EKOK|TYT|AYT)/;
+function kucukBas(a) {
+  if (OZEL_AD.test(a) || (a[1] && a[1] !== a[1].toLocaleLowerCase("tr"))) return a;
+  return a[0].toLocaleLowerCase("tr") + a.slice(1);
+}
+
+function isaretle(metin, q) {
+  if (!q) return kac(metin);
+  const k = katla(metin);
+  let i = 0, cikti = "", bul;
+  while ((bul = k.indexOf(q, i)) !== -1) {
+    cikti += kac(metin.slice(i, bul)) + "<mark>" + kac(metin.slice(bul, bul + q.length)) + "</mark>";
+    i = bul + q.length;
+  }
+  return cikti + kac(metin.slice(i));
+}
+
+/* ---------- durum ---------- */
+const durum = { ders: "matematik", sinif: "5", q: "" };
+const elDersler = document.getElementById("dersler");
+const elSiniflar = document.getElementById("siniflar");
+const icerik = document.getElementById("icerik");
+const ara = document.getElementById("ara");
+const kopyala = document.getElementById("kopyala");
+const whatsapp = document.getElementById("whatsapp");
+
+const aktifDers = () => DERSLER.find(d => d.id === durum.ders) || DERSLER[0];
+// Geometri gibi süzülmüş derslerde, içinde hiç konu kalmayan sınıfı gösterme.
+const siniflariVer = ders => ders.veri.filter(s => !ders.suz || s.temalar.some(t => t.konular.some(k => (k.alan || t.alan) === ders.suz)));
+
+function link() {
+  const u = new URL(location.href);
+  u.hash = "";
+  u.search = new URLSearchParams({ ders: durum.ders, sinif: durum.sinif }).toString();
+  return u.toString();
+}
+
+function adresiGuncelle() {
+  history.replaceState(null, "", "?" + new URLSearchParams({ ders: durum.ders, sinif: durum.sinif }));
+  const ders = aktifDers();
+  const sinif = ders.veri.find(s => s.id === durum.sinif);
+  const metin = `${ders.ad}, ${sinif ? sinif.ad : ""} konuları: ${link()}`;
+  whatsapp.href = "https://wa.me/?text=" + encodeURIComponent(metin);
+}
+
+/* ---------- çizim ---------- */
+function ustuCiz() {
+  const ders = aktifDers();
+  elDersler.innerHTML = DERSLER.map(d => `
+    <button class="ders" role="tab" type="button" data-ders="${d.id}" aria-selected="${d.id === durum.ders}">${kac(d.ad)}</button>`).join("");
+
+  const siniflar = siniflariVer(ders);
+  const gruplar = [];
+  siniflar.forEach(s => {
+    let g = gruplar.find(x => x.ad === s.kademe);
+    if (!g) gruplar.push(g = { ad: s.kademe, liste: [] });
+    g.liste.push(s);
+  });
+  elSiniflar.innerHTML = gruplar.map(g => `
+    <div class="kademe"><span>${kac(g.ad)}</span><div>
+      ${g.liste.map(s => `
+        <button class="sinif" role="tab" type="button" data-sinif="${s.id}"
+          aria-selected="${!durum.q && s.id === durum.sinif}" aria-label="${kac(s.ad)}">
+          <b>${kac(s.kisa || s.id)}</b><small>${kac(s.etiket || "sınıf")}</small>
+        </button>`).join("")}
+    </div></div>`).join("");
+
+  ara.placeholder = `${ders.ad} konularında ara…`;
+}
+
+function konuHTML(konu, alan, q) {
+  const alt = konu.alt || [];
+  const renk = ALANLAR[alan].renk;
+  const onizleme = alt.slice(0, 3).map((a, i) => i ? kucukBas(a) : a).join(", ") + (alt.length > 3 ? "…" : "");
+  const acik = q && !katla(konu.ad).includes(q) && alt.some(a => katla(a).includes(q));
+  const anlatim = konu.link
+    ? `<p class="anlatim"><a href="${kac(konu.link)}">Anlatımı aç</a></p>`
+    : `<p class="anlatim">Anlatım hazırlanıyor.</p>`;
+  return `
+    <details class="konu" style="--renk:${renk}"${acik ? " open" : ""}>
+      <summary>
+        <span><span class="k-ad">${isaretle(konu.ad, q)}</span>
+          <span class="k-on">${isaretle(onizleme, q)}</span></span>
+        <span class="k-durum${konu.link ? " var" : ""}">${konu.link ? "Anlatım var" : "Hazırlanıyor"}</span>
+        <svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+      </summary>
+      <div class="ic">
+        <ul>${alt.map(a => `<li>${isaretle(a, q)}</li>`).join("")}</ul>
+        ${anlatim}
+      </div>
+    </details>`;
+}
+
+function sinifHTML(ders, sinif, q, aramaModu) {
+  let temaSay = 0, konuSay = 0;
+  const kullanilan = new Set();
+  const raflar = sinif.temalar.map(tema => {
+    const temaEsles = q && katla(tema.ad).includes(q);
+    const konular = tema.konular.filter(k => {
+      const alan = k.alan || tema.alan;
+      if (ders.suz && alan !== ders.suz) return false;
+      if (!q || temaEsles) return true;
+      return katla(k.ad).includes(q) || (k.alt || []).some(a => katla(a).includes(q));
+    });
+    if (!konular.length) return "";
+    temaSay++;
+    konuSay += konular.length;
+    konular.forEach(k => kullanilan.add(k.alan || tema.alan));
+    const a = ALANLAR[tema.alan];
+    return `
+      <section class="raf">
+        <div class="raf-bas">
+          <h3>${isaretle(tema.ad, q)}</h3>
+          <span class="alan" style="--renk:${a.renk}">${kac(a.ad)}</span>
+          <span class="kac">${konular.length} konu</span>
+        </div>
+        <div class="raf-govde">
+          ${konular.map(k => konuHTML(k, k.alan || tema.alan, q)).join("")}
+        </div>
+      </section>`;
+  }).join("");
+
+  if (!konuSay) return "";
+  const lejant = kullanilan.size > 1
+    ? `<ul class="lejant">${[...kullanilan].map(k => `<li style="--renk:${ALANLAR[k].renk}"><i></i>${kac(ALANLAR[k].ad)}</li>`).join("")}</ul>`
+    : "";
+  return `
+    <div class="sinif-bas">
+      <h2>${kac(ders.ad)}, ${kac(sinif.ad)}</h2>
+      ${aramaModu ? "" : `<p>${kac(sinif.not)}</p>`}
+      <p class="sayac">${temaSay} raf, ${konuSay} konu</p>
+      ${aramaModu ? "" : lejant}
+    </div>
+    ${raflar}`;
+}
+
+function ciz() {
+  const ders = aktifDers();
+  const siniflar = siniflariVer(ders);
+  if (!siniflar.some(s => s.id === durum.sinif)) durum.sinif = siniflar[0].id;
+  const q = katla(durum.q.trim());
+  ustuCiz();
+
+  let html;
+  if (q) {
+    html = siniflar.map(s => sinifHTML(ders, s, q, true)).join("");
+    if (!html) {
+      html = `<div class="bos"><p><strong>“${kac(durum.q.trim())}”</strong> geçen bir ${kac(ders.ad.toLocaleLowerCase("tr"))} konusu yok.
+        Kelimenin kökünü yazmayı dene ya da başka bir dersi seç.</p></div>`;
+    }
+  } else {
+    html = sinifHTML(ders, siniflar.find(s => s.id === durum.sinif), "", false);
+  }
+  icerik.innerHTML = html;
+  adresiGuncelle();
+}
+
+/* ---------- olaylar ---------- */
+function bandaKaydir() {
+  const ust = document.querySelector(".ust");
+  if (getComputedStyle(ust).position === "sticky" && ust.getBoundingClientRect().top <= 0) {
+    window.scrollTo({ top: ust.offsetTop, behavior: "smooth" });
+  }
+}
+
+elDersler.addEventListener("click", e => {
+  const b = e.target.closest("[data-ders]");
+  if (!b) return;
+  durum.ders = b.dataset.ders;
+  ciz();
+  bandaKaydir();
+});
+
+elSiniflar.addEventListener("click", e => {
+  const b = e.target.closest("[data-sinif]");
+  if (!b) return;
+  durum.sinif = b.dataset.sinif;
+  durum.q = "";
+  ara.value = "";
+  ciz();
+  bandaKaydir();
+});
+
+// Sekmelerde sağ/sol okla gezinme
+function okla(kap, secici, alan) {
+  kap.addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const dugmeler = [...kap.querySelectorAll(secici)];
+    const i = dugmeler.indexOf(document.activeElement);
+    if (i === -1) return;
+    const sonraki = dugmeler[(i + (e.key === "ArrowRight" ? 1 : -1) + dugmeler.length) % dugmeler.length];
+    const deger = sonraki.dataset[alan];
+    sonraki.click();
+    kap.querySelector(`[data-${alan}="${deger}"]`).focus();
+  });
+}
+okla(elDersler, "[data-ders]", "ders");
+okla(elSiniflar, "[data-sinif]", "sinif");
+
+ara.addEventListener("input", () => { durum.q = ara.value; ciz(); });
+
+kopyala.addEventListener("click", async () => {
+  const yazi = link();
+  try {
+    await navigator.clipboard.writeText(yazi);
+  } catch {
+    const t = document.createElement("textarea");
+    t.value = yazi;
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand("copy");
+    t.remove();
+  }
+  const etiket = kopyala.querySelector("span");
+  etiket.textContent = "Kopyalandı";
+  kopyala.classList.add("tamam");
+  setTimeout(() => { etiket.textContent = "Linki kopyala"; kopyala.classList.remove("tamam"); }, 2000);
+});
+
+/* ---------- açılış: linkteki ders ve sınıfı oku ---------- */
+(function () {
+  const p = new URLSearchParams(location.search);
+  const d = (p.get("ders") || "").toLocaleLowerCase("tr");
+  if (DERSLER.some(x => x.id === d)) durum.ders = d;
+  const s = (p.get("sinif") || "").toLocaleLowerCase("tr");
+  if (s) durum.sinif = s;
+  ciz();
+})();
+</script>
+</body>
+</html>
