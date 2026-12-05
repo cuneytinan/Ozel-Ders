@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ders Rafı | Cüneyt İnan</title>
-<meta name="description" content="Ortaokul ve lise matematik, geometri, fen bilimleri ve biyoloji konuları, sınıf sınıf. Cüneyt İnan'ın konu anlatım rafı.">
+<meta name="description" content="Ortaokul ve lise matematik, geometri, fen bilimleri, biyoloji ve kimya konuları, sınıf sınıf. Cüneyt İnan'ın konu anlatım rafı.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -448,7 +448,7 @@
 <header class="kap giris">
   <div>
     <h1>Ders rafı</h1>
-    <p>Ben Cüneyt İnan. Gebze Teknik Üniversitesi Moleküler Biyoloji ve Genetik bölümündenim; ortaokul ve lise öğrencilerine birebir matematik, geometri, fen bilimleri ve biyoloji dersi veriyorum.</p>
+    <p>Ben Cüneyt İnan. Gebze Teknik Üniversitesi Moleküler Biyoloji ve Genetik bölümündenim; ortaokul ve lise öğrencilerine birebir matematik, geometri, fen bilimleri, biyoloji ve kimya dersi veriyorum.</p>
     <p>Bu sayfada konuları sınıf sınıf topladım. 8 ve 9. sınıf matematikte her konunun içinde nasıl başladığımı, nereye dikkat çektiğimi ve çözümlü bir örnek soruyu bulabilirsiniz. Diğer sınıflar sırayla ekleniyor.</p>
   </div>
 
@@ -533,7 +533,7 @@
   "Anlatım var" yazar ve açılınca "Anlatımı aç" bağlantısı çıkar.
 
   Link biçimi: ?ders=matematik&sinif=10
-    ders: matematik, geometri, fen, biyoloji
+    ders: matematik, geometri, fen, biyoloji, kimya
     sinif: 5–12, yks (matematik ve geometride)
 */
 
@@ -1086,6 +1086,33 @@ const BIYOLOJI = [
   }
 ];
 
+/* ================= KİMYA ================= */
+const KIMYA = [
+  {
+    id: "9", kademe: "Lise", ad: "9. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli. Üç tema: Etkileşim, Çeşitlilik ve Sürdürülebilirlik.",
+    temalar: [
+      { ad: "Etkileşim", alan: "k", konular: [
+        { ad: "Kimya hayattır", alt: ["Günlük hayatta kimya", "Kimyasal maddelerin güvenli kullanımı ve etiketler", "Laboratuvar güvenliği", "Kimyanın alt dalları"] },
+        { ad: "Atom teorileri ve atomun yapısı", alt: ["Bohr atom modeli", "Modern atom teorisi", "Proton, nötron, elektron"] },
+        { ad: "Orbitaller ve elektron dizilimi", alt: ["Atom orbitalleri", "Elektron dizilimi"] },
+        { ad: "Periyodik tablo", alt: ["Grup ve periyot", "İyon oluşumu", "Atom yarıçapı, iyonlaşma enerjisi, elektronegatiflik"] }
+      ]},
+      { ad: "Çeşitlilik", alan: "k", konular: [
+        { ad: "Kimyasal bağlar", alt: ["Metalik bağ", "İyonik bağ", "Kovalent bağ"] },
+        { ad: "Lewis yapıları ve polarlık", alt: ["Lewis nokta yapısı", "Polar ve apolar moleküller"] },
+        { ad: "Bileşiklerin adlandırılması", alt: ["İyonik bileşikler", "Kovalent bileşikler"] },
+        { ad: "Moleküller arası etkileşimler", alt: ["London kuvvetleri", "Dipol–dipol etkileşimleri", "Hidrojen bağı"] },
+        { ad: "Katılar ve sıvılar", alt: ["Kristal ve amorf katılar", "Yüzey gerilimi ve viskozite", "Buhar basıncı ve kaynama noktası"] }
+      ]},
+      { ad: "Sürdürülebilirlik", alan: "k", konular: [
+        { ad: "Nanomalzemeler", alt: ["Metal nanoparçacıklar", "Kullanım alanları", "Çevresel etkileri"] },
+        { ad: "Yeşil kimya", alt: ["Atık önleme ilkesi", "Metallerin ve alaşımların çevresel etkileri", "Ekolojik sürdürülebilirlik"] }
+      ]}
+    ]
+  }
+];
+
 /* ================= ANLATIMLAR =================
   Ders → sınıf → konu adı (yukarıdaki listedeki adla birebir aynı) → anlatım.
     baslangic: konuya nasıl girdiğim
@@ -1339,7 +1366,8 @@ const DERSLER = [
   { id: "matematik", ad: "Matematik", veri: MATEMATIK, anahtar: "matematik" },
   { id: "geometri",  ad: "Geometri",  veri: MATEMATIK, anahtar: "matematik", suz: "g" },
   { id: "fen",       ad: "Fen Bilimleri", veri: FEN, anahtar: "fen" },
-  { id: "biyoloji",  ad: "Biyoloji",  veri: BIYOLOJI, anahtar: "biyoloji" }
+  { id: "biyoloji",  ad: "Biyoloji",  veri: BIYOLOJI, anahtar: "biyoloji" },
+  { id: "kimya",     ad: "Kimya",     veri: KIMYA, anahtar: "kimya" }
 ];
 const anlatimVer = (ders, sinif, konu) => ((ANLATIM[ders.anahtar] || {})[sinif.id] || {})[konu.ad];
 
