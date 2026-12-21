@@ -239,6 +239,10 @@
   }
   .sinif-bas p { margin: 0; color: var(--soluk); max-width: 40em; }
   .sinif-bas .sayac { margin-top: 6px; font-size: .92rem; }
+  .sinif-bas .ornek { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; }
+  .sinif-bas .ornek .dugme { color: var(--renk); border-color: color-mix(in srgb, var(--renk) 45%, white); }
+  .sinif-bas .ornek .dugme:hover { border-color: var(--renk); }
+  .sinif-bas .ornek span { font-size: .92rem; color: var(--soluk); }
 
   .lejant {
     display: flex; flex-wrap: wrap; gap: 4px 16px;
@@ -526,6 +530,10 @@
   alan kodları (rengi ve etiketi belirler):
     m matematik · g geometri · b biyoloji · f fizik · k kimya · d dünya ve evren · c çevre
   Konu kendi alanını yazmazsa temanınkini alır.
+
+  Sınıfa örnek sunum eklemek için o sınıfa ornek ekle (dosya ornek/ klasöründe):
+    ornek: { link: "ornek/biyoloji-9.html", yazi: "…" }
+  Sunumun tamamı repoya konmuyor; örnekte birkaç slayt var.
 
   Bir konuya anlatım eklemek için o konuya link ekle:
     { ad: "Pisagor teoremi", alt: [...], link: "anlatimlar/pisagor.html" }
@@ -1008,6 +1016,7 @@ const BIYOLOJI = [
   {
     id: "9", kademe: "Lise", ad: "9. sınıf",
     not: "Türkiye Yüzyılı Maarif Modeli. İki tema: Yaşam ve Organizasyon.",
+    ornek: { link: "ornek/biyoloji-9.html", yazi: "Derste kullandığım 44 slaytlık Yaşam sunumundan 4 slayt" },
     temalar: [
       { ad: "Yaşam", alan: "b", konular: [
         { ad: "Yaşam bilimi: biyoloji", alt: ["Biyolojinin önemi ve dönüm noktaları", "Bilimin doğası ve bilimsel araştırma", "Bilim etiği"] },
@@ -1116,6 +1125,7 @@ const KIMYA = [
   {
     id: "9", kademe: "Lise", ad: "9. sınıf",
     not: "Türkiye Yüzyılı Maarif Modeli. Üç tema: Etkileşim, Çeşitlilik ve Sürdürülebilirlik.",
+    ornek: { link: "ornek/kimya-9.html", yazi: "Derste kullandığım 48 slaytlık Etkileşim sunumundan 4 slayt" },
     temalar: [
       { ad: "Etkileşim", alan: "k", konular: [
         { ad: "Kimya hayattır", alt: ["Günlük hayatta kimya", "Kimyasal maddelerin güvenli kullanımı ve etiketler", "Laboratuvar güvenliği", "Kimyanın alt dalları"] },
@@ -1749,6 +1759,7 @@ function sinifHTML(ders, sinif, q, aramaModu) {
     <div class="sinif-bas">
       <h2>${kac(ders.ad)}, ${kac(sinif.ad)}</h2>
       ${aramaModu ? "" : `<p>${kac(sinif.not)}</p>`}
+      ${!aramaModu && sinif.ornek ? `<p class="ornek" style="--renk:${ALANLAR[sinif.temalar[0].alan].renk}"><a class="dugme" href="${kac(sinif.ornek.link)}">Örnek sunumu aç</a><span>${kac(sinif.ornek.yazi)}</span></p>` : ""}
       <p class="sayac">${temaSay} raf, ${konuSay} konu</p>
       ${aramaModu ? "" : lejant}
     </div>
