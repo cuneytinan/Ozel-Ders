@@ -449,7 +449,7 @@
   <div>
     <h1>Ders rafı</h1>
     <p>Ben Cüneyt İnan. Gebze Teknik Üniversitesi Moleküler Biyoloji ve Genetik bölümündenim; ortaokul ve lise öğrencilerine birebir matematik, geometri, fen bilimleri, biyoloji ve kimya dersi veriyorum.</p>
-    <p>Bu sayfada konuları sınıf sınıf topladım. 8 ve 9. sınıf matematikte her konunun içinde nasıl başladığımı, nereye dikkat çektiğimi ve çözümlü bir örnek soruyu bulabilirsiniz. Diğer sınıflar sırayla ekleniyor.</p>
+    <p>Bu sayfada konuları sınıf sınıf topladım. 8 ve 9. sınıf matematikte ve 8. sınıf fen bilimlerinde her konunun içinde nasıl başladığımı, nereye dikkat çektiğimi ve çözümlü bir örnek soruyu bulabilirsiniz. Diğer sınıflar sırayla ekleniyor.</p>
   </div>
 
   <svg class="cizim" viewBox="0 0 216 216" role="img" aria-label="Kareli kâğıtta bir parabol, bir dik üçgen ve bir hücre">
@@ -513,7 +513,7 @@
 <footer>
   <div class="kap">
     <p>Konular 2026–2027 eğitim yılına göre dizildi. 5, 6, 7 ile 9, 10, 11. sınıflar Türkiye Yüzyılı Maarif Modeli'yle; 8 ve 12. sınıflar önceki programla okuyor. LGS soruları 8. sınıf programından geliyor. Okullar konuları farklı sırada işleyebilir; kesin sıra için okulunun yıllık planına bak. Resmî programlar: <a href="https://tymm.meb.gov.tr">tymm.meb.gov.tr</a></p>
-    <p class="ben">Özel ders için <a href="https://www.tikladers.com/ogretmen-rehberi?ogretmen=b9885a0e-4dc7-4f68-bd2d-0a8264aba7d2">Tıkladers profilime</a> bakabilirsin. Bu sayfanın kaynağı <a href="https://github.com/cuneytinann">GitHub</a>'da.</p>
+    <p class="ben">Özel ders için <a href="https://www.tikladers.com/ogretmen-rehberi?ogretmen=b9885a0e-4dc7-4f68-bd2d-0a8264aba7d2">Tıkladers profilime</a> bakabilirsin. Bu sayfanın kaynağı <a href="https://github.com/cuneytinan/Ozel-Ders">GitHub</a>'da.</p>
   </div>
 </footer>
 
@@ -534,7 +534,7 @@
 
   Link biçimi: ?ders=matematik&sinif=10
     ders: matematik, geometri, fen, biyoloji, kimya
-    sinif: 5–12, yks (matematik ve geometride)
+    sinif: 5–12, yks (matematik, geometri, biyoloji ve kimyada)
 */
 
 const ALANLAR = {
@@ -647,7 +647,7 @@ const MATEMATIK = [
   },
   {
     id: "8", kademe: "Ortaokul", ad: "8. sınıf", etiket: "LGS",
-    not: "2026–2027'de 8. sınıflar hâlâ önceki programla okuyor. LGS matematik soruları bu konulardan geliyor.",
+    not: "2026–2027'de 8. sınıflar hâlâ önceki programla okuyor. LGS 13 Haziran 2027 Pazar günü yapılacak; sayısal oturumdaki 20 matematik sorusu bu konulardan geliyor.",
     temalar: [
       { ad: "Sayılar ve işlemler", alan: "m", konular: [
         { ad: "Çarpanlar ve katlar", alt: ["Asal çarpanlara ayırma", "EBOB ve EKOK", "Aralarında asal sayılar", "Problemler"] },
@@ -724,7 +724,7 @@ const MATEMATIK = [
     temalar: [
       { ad: "Geometrik şekiller", alan: "g", konular: [
         { ad: "Dik üçgende trigonometri", alt: ["Sinüs, kosinüs, tanjant, kotanjant oranları", "30°, 45°, 60° açılarının oranları", "Temel trigonometrik özdeşlikler"] },
-        { ad: "Üçgenin yardımcı elemanları", alt: ["Kenarortay", "Açıortay", "Yükseklik"] },
+        { ad: "Üçgenin yardımcı elemanları", alt: ["Kenarortay", "Açıortay", "Yükseklik", "İç teğet ve çevrel çember"] },
         { ad: "Üçgende alan", alt: ["Taban ve yükseklikle alan", "İki kenar ve aradaki açıyla alan"] },
         { ad: "Sinüs ve kosinüs teoremleri", alt: ["Sinüs teoremi", "Kosinüs teoremi", "Üçgen çözme problemleri"] }
       ]},
@@ -741,7 +741,7 @@ const MATEMATIK = [
       { ad: "Nicelikler ve değişimler", alan: "m", konular: [
         { ad: "Karesel fonksiyonlar", alt: ["Parabol ve grafiği", "Tepe noktası ve simetri ekseni", "İkinci dereceden denklemler"] },
         { ad: "Karekök ve rasyonel fonksiyonlar", alt: ["Karekök fonksiyonu", "Rasyonel fonksiyonlar", "Grafiklerinin incelenmesi"] },
-        { ad: "Fonksiyon dönüşümleri", alt: ["Öteleme", "Yansıma", "Grafikten fonksiyon okuma"] },
+        { ad: "Fonksiyon dönüşümleri", alt: ["Öteleme", "Dikey germe ve sıkıştırma", "x eksenine göre simetri", "Grafikten fonksiyon okuma"] },
         { ad: "Ters fonksiyon", alt: ["Ters fonksiyon kavramı", "Doğrusal, karesel, karekök ve rasyonel fonksiyonların tersi"] },
         { ad: "Fonksiyonlarla denklem ve eşitsizlik", alt: ["Denklemler", "Eşitsizlikler", "Gerçek yaşam modelleme"] }
       ]},
@@ -962,7 +962,7 @@ const FEN = [
   },
   {
     id: "8", kademe: "Ortaokul", ad: "8. sınıf", etiket: "LGS",
-    not: "2026–2027'de 8. sınıflar hâlâ önceki programla okuyor. LGS fen soruları bu ünitelerden geliyor.",
+    not: "2026–2027'de 8. sınıflar hâlâ önceki programla okuyor. LGS 13 Haziran 2027 Pazar günü yapılacak; sayısal oturumdaki 20 fen sorusu bu ünitelerden geliyor.",
     temalar: [
       { ad: "Mevsimler ve iklim", alan: "d", konular: [
         { ad: "Mevsimlerin oluşumu", alt: ["Dünya'nın eksen eğikliği", "Güneş ışınlarının geliş açısı"] },
@@ -972,16 +972,19 @@ const FEN = [
         { ad: "DNA ve genetik kod", alt: ["Nükleotit, gen, kromozom", "DNA'nın eşlenmesi"] },
         { ad: "Kalıtım", alt: ["Baskın ve çekinik özellikler", "Çaprazlama"] },
         { ad: "Mutasyon ve modifikasyon", alt: ["Mutasyon", "Modifikasyon"] },
-        { ad: "Adaptasyon ve biyoteknoloji", alt: ["Çevreye uyum", "Biyoteknoloji uygulamaları"] }
+        { ad: "Adaptasyon", alt: ["Canlıların yaşadığı ortama uyumu", "Adaptasyon örnekleri"] },
+        { ad: "Biyoteknoloji", alt: ["Gen aktarımı", "Klonlama", "Biyoteknolojinin yararları ve tartışılan yönleri"] }
       ]},
       { ad: "Basınç", alan: "f", konular: [
-        { ad: "Basınç", alt: ["Katı basıncı", "Sıvı basıncı", "Gaz basıncı"] }
+        { ad: "Basınç", alt: ["Katı basıncı", "Sıvı basıncı", "Gaz basıncı", "Basıncın günlük hayatta ve teknolojide kullanımı"] }
       ]},
       { ad: "Madde ve endüstri", alan: "k", konular: [
         { ad: "Periyodik sistem", alt: ["Metal, ametal, yarı metal, soy gaz"] },
         { ad: "Fiziksel ve kimyasal değişimler", alt: ["Fiziksel değişim", "Kimyasal değişim"] },
         { ad: "Kimyasal tepkimeler", alt: ["Tepkimelerde kütlenin korunumu"] },
-        { ad: "Asitler ve bazlar", alt: ["Asit ve baz özellikleri", "pH", "Asit–baz tepkimeleri"] }
+        { ad: "Asitler ve bazlar", alt: ["Asit ve baz özellikleri", "pH", "Asit–baz tepkimeleri"] },
+        { ad: "Maddenin ısı ile etkileşimi", alt: ["Öz ısı", "Isı alışverişi ve sıcaklık değişimi", "Hâl değişimi ve sıcaklık–zaman grafikleri"] },
+        { ad: "Türkiye'de kimya endüstrisi", alt: ["Kimya endüstrisinin önemi", "Kimya ile ilgili meslekler"] }
       ]},
       { ad: "Basit makineler", alan: "f", konular: [
         { ad: "Basit makineler", alt: ["Kaldıraç", "Makara", "Eğik düzlem", "Çıkrık, dişli, kasnak"] }
@@ -993,8 +996,8 @@ const FEN = [
         { ad: "Sürdürülebilir kalkınma", alt: ["Kaynakların korunması"] }
       ]},
       { ad: "Elektrik yükleri ve elektrik enerjisi", alan: "f", konular: [
-        { ad: "Elektrik yükleri ve elektriklenme", alt: ["Elektriklenme çeşitleri", "Topraklama"] },
-        { ad: "Elektrik enerjisinin dönüşümü", alt: ["Elektrik enerjisinin ısı, ışık ve hareket enerjisine dönüşümü", "Bilinçli tüketim"] }
+        { ad: "Elektrik yükleri ve elektriklenme", alt: ["Sürtünme, dokunma ve etki ile elektriklenme", "Yüklü cisimler arasındaki etkileşim", "Elektroskop", "Topraklama"] },
+        { ad: "Elektrik enerjisinin dönüşümü", alt: ["Elektrik enerjisinin ısı, ışık ve hareket enerjisine dönüşümü", "Elektrik santralleri", "Bilinçli ve tasarruflu tüketim"] }
       ]}
     ]
   }
@@ -1029,12 +1032,12 @@ const BIYOLOJI = [
     temalar: [
       { ad: "Enerji", alan: "b", konular: [
         { ad: "Metabolizma ve enerji", alt: ["Enerjinin canlılar için önemi", "Metabolizma"] },
-        { ad: "Fotosentez ve kemosentez", alt: ["Fotosentez", "Fotosentezi etkileyen faktörler", "Kemosentez"] },
+        { ad: "Fotosentez ve kemosentez", alt: ["ATP ve enerjinin önemi", "Fotosentez", "Fotosentezi etkileyen faktörler", "Kemosentez"] },
         { ad: "Hücresel solunum", alt: ["Oksijenli solunum", "Fermantasyon"] },
         { ad: "Sindirim", alt: ["Sindirim çeşitleri", "İnsanda sindirim", "Emilim ve taşınma"] }
       ]},
       { ad: "Ekoloji", alan: "b", konular: [
-        { ad: "Ekosistem", alt: ["Canlı ve cansız bileşenler", "Popülasyon, komünite, ekosistem", "Tür içi ve türler arası etkileşimler", "Süksesyon"] },
+        { ad: "Ekosistem", alt: ["Canlı ve cansız bileşenler", "Popülasyon, komünite, ekosistem", "Tür içi ve türler arası etkileşimler", "Popülasyon dinamikleri", "Süksesyon"] },
         { ad: "Madde ve enerji akışı", alt: ["Besin zinciri ve besin ağı", "Ekolojik piramitler", "Biyolojik birikim"] },
         { ad: "Madde döngüleri", alt: ["Su döngüsü", "Karbon döngüsü", "Azot döngüsü"] },
         { ad: "Ekolojik sürdürülebilirlik", alt: ["Habitat kaybı ve kirlilik", "Biyoçeşitlilik kaybı", "Ekolojik ayak izi ve atık yönetimi"] }
@@ -1083,6 +1086,28 @@ const BIYOLOJI = [
         { ad: "Canlılar ve çevre", alt: ["Çevre şartlarının genetik değişimlere etkisi"] }
       ]}
     ]
+  },
+  {
+    id: "yks", kademe: "Lise", ad: "YKS tekrarı", kisa: "YKS", etiket: "tekrar",
+    not: "12. sınıflar ve mezunlar için önceki yıllardan gelen konular. Bu yılın 12. sınıfları 9, 10 ve 11. sınıfı 2018 programıyla okudu; liste o programa göre. TYT'de daha çok 9 ve 10. sınıf konuları soruluyor. 12. sınıf konuları 12. sınıf sekmesinde.",
+    temalar: [
+      { ad: "TYT biyoloji", alan: "b", konular: [
+        { ad: "Yaşam bilimi biyoloji", alt: ["Canlıların ortak özellikleri", "İnorganik ve organik bileşikler", "Enzimler, vitaminler ve hormonlar"] },
+        { ad: "Hücre", alt: ["Hücre yapısı ve organeller", "Hücre zarından madde geçişi"] },
+        { ad: "Canlılar dünyası", alt: ["Sınıflandırma", "Canlı âlemleri", "Virüsler"] },
+        { ad: "Hücre bölünmeleri", alt: ["Mitoz ve eşeysiz üreme", "Mayoz ve eşeyli üreme"] },
+        { ad: "Kalıtımın genel ilkeleri", alt: ["Mendel ilkeleri", "Eş baskınlık ve çok alellilik", "Kan grupları", "Eşeye bağlı kalıtım", "Soy ağacı"] },
+        { ad: "Ekosistem ekolojisi", alt: ["Ekosistemin bileşenleri", "Enerji akışı ve madde döngüleri", "Güncel çevre sorunları"] }
+      ]},
+      { ad: "AYT biyoloji", alan: "b", konular: [
+        { ad: "Denetleyici ve düzenleyici sistemler", alt: ["Sinir sistemi", "Endokrin sistem", "Duyu organları"] },
+        { ad: "Destek ve hareket sistemi", alt: ["Kemikler ve eklemler", "Kaslar ve kasılma"] },
+        { ad: "Sindirim, dolaşım ve solunum", alt: ["Sindirim sistemi", "Dolaşım sistemi ve bağışıklık", "Solunum sistemi"] },
+        { ad: "Üriner sistem", alt: ["Böbreklerin yapısı", "İdrar oluşumu", "Homeostazi"] },
+        { ad: "Üreme sistemi ve embriyonik gelişim", alt: ["Üreme sistemleri", "Embriyonik gelişim"] },
+        { ad: "Komünite ve popülasyon ekolojisi", alt: ["Komünite ekolojisi", "Popülasyon ekolojisi"] }
+      ]}
+    ]
   }
 ];
 
@@ -1094,7 +1119,7 @@ const KIMYA = [
     temalar: [
       { ad: "Etkileşim", alan: "k", konular: [
         { ad: "Kimya hayattır", alt: ["Günlük hayatta kimya", "Kimyasal maddelerin güvenli kullanımı ve etiketler", "Laboratuvar güvenliği", "Kimyanın alt dalları"] },
-        { ad: "Atom teorileri ve atomun yapısı", alt: ["Bohr atom modeli", "Modern atom teorisi", "Proton, nötron, elektron"] },
+        { ad: "Atom teorileri ve atomun yapısı", alt: ["Bohr'dan önceki atom modelleri", "Bohr atom modeli", "Modern atom teorisi", "Proton, nötron, elektron ve izotoplar"] },
         { ad: "Orbitaller ve elektron dizilimi", alt: ["Atom orbitalleri", "Elektron dizilimi"] },
         { ad: "Periyodik tablo", alt: ["Grup ve periyot", "İyon oluşumu", "Atom yarıçapı, iyonlaşma enerjisi, elektronegatiflik"] }
       ]},
@@ -1110,6 +1135,93 @@ const KIMYA = [
         { ad: "Yeşil kimya", alt: ["Atık önleme ilkesi", "Metallerin ve alaşımların çevresel etkileri", "Ekolojik sürdürülebilirlik"] }
       ]}
     ]
+  },
+  {
+    id: "10", kademe: "Lise", ad: "10. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli. Üç tema: Etkileşim, Çeşitlilik ve Sürdürülebilirlik.",
+    temalar: [
+      { ad: "Etkileşim", alan: "k", konular: [
+        { ad: "Kimyasal tepkimeler", alt: ["Kimyasal değişimin kanıtları", "Tepkimelerin oluşumu", "Tepkime türleri"] },
+        { ad: "Mol kavramı", alt: ["Mol ve Avogadro sayısı", "Mol kütlesi", "Kütle, mol ve tanecik sayısı arasındaki ilişki"] },
+        { ad: "Denkleştirme ve stokiyometri", alt: ["Tepkime denklemlerini denkleştirme", "Stokiyometrik hesaplamalar"] },
+        { ad: "Gazlar", alt: ["Gazların özellikleri ve kinetik teori", "Gaz yasaları", "İdeal gaz denklemi", "Difüzyon ve efüzyon"] }
+      ]},
+      { ad: "Çeşitlilik", alan: "k", konular: [
+        { ad: "Çözünme", alt: ["Çözünme süreci", "Çözünebilirlik", "Çözünme olaylarının sınıflandırılması"] },
+        { ad: "Çözünürlük", alt: ["Çözünürlük kavramı", "Madde cinsi, sıcaklık ve basıncın etkisi"] },
+        { ad: "Çözeltiler ve derişim", alt: ["Çözeltilerin sınıflandırılması", "Molar derişim", "ppm"] },
+        { ad: "Koligatif özellikler", alt: ["Kaynama noktası yükselmesi", "Donma noktası düşmesi"] }
+      ]},
+      { ad: "Sürdürülebilirlik", alan: "k", konular: [
+        { ad: "Mikro ölçekli deneyler", alt: ["Makro ve mikro ölçekli deneyler", "Ekosisteme etkileri"] },
+        { ad: "Atmosfer ve küresel sorunlar", alt: ["Hava kirliliği", "Ozon tabakasının incelmesi", "Asit yağmurları", "Sera etkisi ve küresel ısınma"] }
+      ]}
+    ]
+  },
+  {
+    id: "11", kademe: "Lise", ad: "11. sınıf",
+    not: "Türkiye Yüzyılı Maarif Modeli. Üç tema: Etkileşim, Çeşitlilik ve Sürdürülebilirlik. 2026–2027, bu programın 11. sınıfta uygulandığı ilk yıl.",
+    temalar: [
+      { ad: "Etkileşim", alan: "k", konular: [
+        { ad: "Kimyasal tepkimelerde enerji", alt: ["Fiziksel ve kimyasal olaylarda enerji değişimi", "Yanma tepkimeleri ve enerji kaynakları", "Bağ enerjileri ve entalpi değişimi", "Standart oluşum entalpileri"] },
+        { ad: "Tepkime hızı", alt: ["Çarpışma teorisi ve aktifleşme enerjisi", "Tepkime hızının zamanla değişimi", "Hıza etki eden faktörler", "Hız denklemi ve tepkime derecesi"] }
+      ]},
+      { ad: "Çeşitlilik", alan: "k", konular: [
+        { ad: "Kimyasal denge", alt: ["Tersinir tepkimeler", "Denge sabiti", "Tepkime katsayısı", "Le Chatelier ilkesi"] },
+        { ad: "Asit ve baz dengesi", alt: ["Suyun iyonlaşması", "Arrhenius ve Brønsted–Lowry tanımları", "Asit ve bazların kuvveti", "Kuvvetli ve zayıf asit-bazlarda pH", "Nötralleşme ve titrasyon"] },
+        { ad: "Çözünürlük dengesi", alt: ["Az çözünen tuzlar ve çözünürlük çarpımı", "Ortak iyon ve sıcaklık etkisi"] }
+      ]},
+      { ad: "Sürdürülebilirlik", alan: "k", konular: [
+        { ad: "Nanoteknoloji ve yeşil enerji", alt: ["Atıklardan fermantasyonla yeşil hidrojen", "Nanoteknoloji ürünlerinin yarar ve riskleri", "Mikroplastik ve nanoplastikler"] }
+      ]}
+    ]
+  },
+  {
+    id: "12", kademe: "Lise", ad: "12. sınıf",
+    not: "2026–2027'de 12. sınıflar hâlâ 2018 programıyla okuyor ve 2027 YKS'ye bu programla giriyor.",
+    temalar: [
+      { ad: "Kimya ve elektrik", alan: "k", konular: [
+        { ad: "İndirgenme ve yükseltgenme", alt: ["Redoks tepkimelerinde elektrik akımı", "Yükseltgenme basamakları"] },
+        { ad: "Elektrokimyasal hücreler", alt: ["Elektrotlar ve elektrokimyasal hücreler", "Elektrot potansiyelleri", "Kimyasallardan elektrik üretimi"] },
+        { ad: "Elektroliz ve korozyon", alt: ["Elektroliz", "Korozyon ve korunma yolları"] }
+      ]},
+      { ad: "Karbon kimyasına giriş", alan: "k", konular: [
+        { ad: "Organik bileşiklere giriş", alt: ["Anorganik ve organik bileşikler", "Basit formül ve molekül formülü"] },
+        { ad: "Doğada karbon", alt: ["Karbon allotropları", "Lewis formülleri", "Hibritleşme ve molekül geometrisi"] }
+      ]},
+      { ad: "Organik bileşikler", alan: "k", konular: [
+        { ad: "Hidrokarbonlar", alt: ["Alkanlar", "Alkenler", "Alkinler", "Aromatik hidrokarbonlar"] },
+        { ad: "Fonksiyonel gruplar", alt: ["Alkoller", "Eterler", "Aldehit ve ketonlar", "Karboksilik asitler", "Esterler"] }
+      ]},
+      { ad: "Enerji kaynakları ve bilimsel gelişmeler", alan: "k", konular: [
+        { ad: "Enerji kaynakları", alt: ["Fosil yakıtlar", "Alternatif enerji kaynakları", "Sürdürülebilirlik", "Nanoteknoloji"] }
+      ]}
+    ]
+  },
+  {
+    id: "yks", kademe: "Lise", ad: "YKS tekrarı", kisa: "YKS", etiket: "tekrar",
+    not: "12. sınıflar ve mezunlar için önceki yıllardan gelen konular. Bu yılın 12. sınıfları 9, 10 ve 11. sınıfı 2018 programıyla okudu; liste o programa göre. TYT'de 9 ve 10. sınıf, AYT'de 11 ve 12. sınıf konuları soruluyor. 12. sınıf konuları 12. sınıf sekmesinde.",
+    temalar: [
+      { ad: "TYT kimya", alan: "k", konular: [
+        { ad: "Kimya bilimi", alt: ["Simyadan kimyaya", "Kimyanın alt dalları", "Laboratuvar güvenliği"] },
+        { ad: "Atom ve periyodik sistem", alt: ["Atom modelleri", "Atomun yapısı", "Periyodik sistem"] },
+        { ad: "Kimyasal türler arası etkileşimler", alt: ["İyonik, kovalent ve metalik bağ", "Zayıf etkileşimler", "Fiziksel ve kimyasal değişimler"] },
+        { ad: "Maddenin hâlleri", alt: ["Katılar, sıvılar ve gazlar", "Plazma"] },
+        { ad: "Doğa ve kimya", alt: ["Su ve hayat", "Çevre kimyası"] },
+        { ad: "Kimyanın temel kanunları ve mol", alt: ["Kütlenin korunumu, sabit ve katlı oranlar", "Mol kavramı", "Tepkimeler ve hesaplamalar"] },
+        { ad: "Karışımlar", alt: ["Homojen ve heterojen karışımlar", "Derişim", "Ayırma ve saflaştırma"] },
+        { ad: "Asitler, bazlar ve tuzlar", alt: ["Asit ve bazların özellikleri", "Asit-baz tepkimeleri", "Tuzlar"] },
+        { ad: "Kimya her yerde", alt: ["Yaygın günlük hayat kimyasalları", "Gıdalar"] }
+      ]},
+      { ad: "AYT kimya", alan: "k", konular: [
+        { ad: "Modern atom teorisi", alt: ["Atomun kuantum modeli", "Elektron dizilimi", "Periyodik özellikler", "Yükseltgenme basamakları"] },
+        { ad: "Gazlar", alt: ["Gaz yasaları", "İdeal gaz denklemi", "Kinetik teori", "Gaz karışımları", "Gerçek gazlar"] },
+        { ad: "Sıvı çözeltiler ve çözünürlük", alt: ["Derişim birimleri", "Koligatif özellikler", "Çözünürlük"] },
+        { ad: "Kimyasal tepkimelerde enerji", alt: ["Entalpi", "Bağ enerjileri", "Hess yasası"] },
+        { ad: "Kimyasal tepkimelerde hız", alt: ["Tepkime hızı", "Hıza etki eden faktörler"] },
+        { ad: "Kimyasal tepkimelerde denge", alt: ["Denge sabiti", "Le Chatelier ilkesi", "pH ve titrasyon", "Çözünürlük dengesi"] }
+      ]}
+    ]
   }
 ];
 
@@ -1120,6 +1232,124 @@ const KIMYA = [
     soru / cozum: çözümlü örnek soru (çözüm tıklayınca açılır)
 */
 const ANLATIM = {
+  fen: {
+    "8": {
+      "Mevsimlerin oluşumu": {
+        baslangic: "Bir el feneriyle masaya önce dik, sonra eğik ışık tutuyoruz. Dik gelen ışık küçük bir alanı aydınlatıyor ve o alan daha çok ısınıyor. Eksen eğikliği yüzünden bir yarım kürenin ışığı yıl boyunca farklı açılarla aldığını bu deneyle görüyoruz.",
+        dikkat: "Mevsimler Dünya'nın Güneş'e yaklaşıp uzaklaşmasından oluşmaz. Kuzey yarım kürede kış yaşanırken Dünya Güneş'e en yakın konumundadır (ocak başı); bunu söyleyince yanılgı kendiliğinden çözülüyor.",
+        soru: "21 Haziran'da öğle vakti Güneş ışınları hangi paralele dik gelir? Bu tarihte Kuzey yarım kürede gündüz mü gece mi daha uzundur?",
+        cozum: "Işınlar Yengeç Dönencesi'ne dik gelir. Kuzey yarım kürede yılın en uzun gündüzü, en kısa gecesi yaşanır."
+      },
+      "İklim ve hava hareketleri": {
+        baslangic: "'Yarın yağmur yağacak' ile 'Karadeniz yağışlıdır' cümlelerini ayırarak başlıyoruz: biri hava durumu, öteki iklim. Sonra ısınan havanın yükselip yerine serin havanın gelmesiyle rüzgârın nasıl oluştuğunu çiziyoruz.",
+        dikkat: "Rüzgâr yüksek basınçtan alçak basınca doğru eser. Isınan yerde hava yükselir ve orada alçak basınç oluşur; öğrenciler sıcak yeri yüksek basınç sanabiliyor.",
+        soru: "Gündüz kara, denizden daha hızlı ısınır. Buna göre gündüz kıyıda rüzgâr hangi yönde eser?",
+        cozum: "Karada ısınan hava yükselir ve alçak basınç oluşur; deniz üzerinde basınç daha yüksek kalır. Rüzgâr denizden karaya doğru eser."
+      },
+      "DNA ve genetik kod": {
+        baslangic: "DNA'yı bir yemek kitabına benzetiyorum: kromozom kitap, gen tarif, nükleotit harf. Eşlenmeyi fermuar modeliyle gösteriyoruz: zincir ortadan açılıyor, her yarıma yeni bir eş kuruluyor.",
+        dikkat: "Adenin her zaman timinle, guanin sitozinle eşleşir. Bu yüzden DNA'da A sayısı T'ye, G sayısı C'ye eşittir; soruların çoğu bu eşitlikten çözülüyor.",
+        soru: "200 nükleotitlik çift zincirli bir DNA molekülünde 60 adenin vardır. Bu molekülde kaç guanin vardır?",
+        cozum: "A = T = 60, ikisi birlikte 120 nükleotit. Kalan 80 nükleotidin yarısı guanin: G = C = 40."
+      },
+      "Kalıtım": {
+        baslangic: "Bezelyede tohum rengiyle başlıyoruz. Her özelliği iki harfle yazıyoruz: büyük harf baskın, küçük harf çekinik. Çaprazlamayı dört kutulu tabloyla yapınca olasılıklar kendiliğinden çıkıyor.",
+        dikkat: "Fenotip görünüş, genotip harflerdir. Sarı tohumlu bir bezelye hem AA hem Aa olabilir; yalnızca görünüşe bakarak genotipi kesin söyleyemeyiz.",
+        soru: "Heterozigot sarı tohumlu (Aa) iki bezelye çaprazlanıyor. Oluşacak bezelyenin yeşil tohumlu (aa) olma olasılığı kaçtır?",
+        cozum: "Tablodan AA, Aa, Aa ve aa çıkar. Dört olasılıktan biri aa olduğu için olasılık 1/4'tür."
+      },
+      "Mutasyon ve modifikasyon": {
+        baslangic: "Himalaya tavşanıyla başlıyoruz: vücudun soğuk kalan uçlarındaki tüyler siyah çıkıyor. Gen aynı, ortam farklı; bu modifikasyon. Sonra genin kendisi değişirse ne olacağını soruyoruz: bu da mutasyon.",
+        dikkat: "Modifikasyon kalıtsal değildir, yavruya geçmez. Mutasyon ise üreme hücrelerinde olursa yavruya aktarılır. Ayırt etmek için her örnekte 'DNA değişti mi?' diye soruyorum.",
+        soru: "Güneş altında çalışan birinin teninin bronzlaşması mutasyon mu, modifikasyon mu? Bu özellik çocuğuna geçer mi?",
+        cozum: "Modifikasyondur, çünkü DNA değişmez; çevrenin etkisiyle görünüş değişir. Kalıtsal olmadığı için çocuğa geçmez."
+      },
+      "Adaptasyon": {
+        baslangic: "Kutup ayısının beyaz kürkü, devenin hörgücü, kaktüsün dikeni... Her örnekte 'bu özellik bu canlının o ortamda yaşamasına nasıl yardım ediyor?' diye soruyoruz.",
+        dikkat: "Canlılar ihtiyaç duydukları için değişmez. Ortama uygun özellikteki bireyler daha çok hayatta kalır ve bu özelliği yavrularına aktarır. 'Zürafa uzanmaya çalıştığı için boynu uzadı' cümlesinin neden yanlış olduğunu konuşuyoruz.",
+        soru: "Çöl tilkisinin kulakları kutup tilkisininkinden büyüktür. Bu farkın sıcak ortamda nasıl bir yararı vardır?",
+        cozum: "Büyük kulakların yüzey alanı geniştir, vücut ısısı kulaklardan daha kolay atılır. Bu, sıcak ortamda serinlemeyi kolaylaştıran bir adaptasyondur."
+      },
+      "Biyoteknoloji": {
+        baslangic: "Yoğurt mayalamaktan insülin üretimine uzanan bir çizgi çiziyoruz. İnsan insülin geninin bir bakteriye aktarılmasını kes-yapıştır gibi adım adım anlatıyorum.",
+        dikkat: "Gen aktarımı ile klonlama karışıyor. Gen aktarımında bir canlıya başka bir canlının geni eklenir; klonlamada ise genetik olarak aynı bir birey elde edilir.",
+        soru: "Diyabet hastalarının kullandığı insülinin bakterilere ürettirilmesi hangi biyoteknoloji uygulamasına örnektir?",
+        cozum: "Gen aktarımına. İnsan insülin geni bakteriye aktarılır, bakteri de çoğalırken insülin üretir."
+      },
+      "Basınç": {
+        baslangic: "Karda botla batıp kayakla batmamaktan başlıyoruz: ağırlık aynı, yüzey farklı. Katılarda basıncın kuvvete ve yüzeye, sıvılarda derinliğe ve sıvının yoğunluğuna bağlı olduğunu deneylerle gösteriyorum.",
+        dikkat: "Sıvı basıncı kabın şekline ve sıvının miktarına bağlı değildir. Geniş ve dar iki kapta aynı yükseklikteki suyun tabana aynı basıncı yaptığını özellikle vurguluyorum.",
+        soru: "Bir tuğla önce en geniş yüzeyi, sonra en dar yüzeyi üzerine konuyor. Tuğlanın zemine uyguladığı kuvvet ve basınç nasıl değişir?",
+        cozum: "Kuvvet, yani tuğlanın ağırlığı değişmez. Temas yüzeyi küçüldüğü için basınç artar."
+      },
+      "Periyodik sistem": {
+        baslangic: "Periyodik tabloyu bir apartman gibi düşünüyoruz: aynı sütundaki, yani aynı gruptaki elementler benzer özellik gösterir. Metal, ametal ve yarı metalleri tablonun üzerinde renklendirerek yerlerini öğreniyoruz.",
+        dikkat: "Hidrojen 1A grubunda yer aldığı hâlde metal değil, ametaldir. Soy gazlar 8A grubundadır ve tepkimeye girme eğilimleri çok düşüktür.",
+        soru: "Parlak, tel ve levha hâline getirilebilen, elektriği iyi ileten bir element periyodik tablonun hangi bölgesinde bulunur?",
+        cozum: "Bu özellikler metallere aittir. Metaller tablonun solunda ve ortasında yer alır."
+      },
+      "Fiziksel ve kimyasal değişimler": {
+        baslangic: "Kâğıdı yırtmakla yakmayı karşılaştırıyoruz. Yırtılan kâğıt hâlâ kâğıttır; yanan kâğıt ise kül, gaz ve dumana dönüşür. 'Maddenin kimliği değişti mi?' sorusu her örnekte ayırt etmeye yetiyor.",
+        dikkat: "Hâl değişimleri fiziksel değişimdir. Buzun erimesi, suyun kaynaması ve şekerin suda çözünmesi kimyasal değişim değildir.",
+        soru: "Demirin paslanması, camın kırılması, sütün ekşimesi ve naftalinin süblimleşmesi olaylarından hangileri kimyasal değişimdir?",
+        cozum: "Demirin paslanması ve sütün ekşimesi kimyasal değişimdir, çünkü yeni maddeler oluşur. Camın kırılması ve süblimleşme fiziksel değişimdir."
+      },
+      "Kimyasal tepkimeler": {
+        baslangic: "Kapalı bir şişede sirke ile karbonatı tepkimeye sokup terazide tartıyoruz: kütle değişmiyor. Kapağı açınca gaz kaçtığı için kütlenin azaldığını görüyoruz.",
+        dikkat: "Tepkimede atomlar kaybolmaz, yalnızca yeniden düzenlenir. Açık kapta kütlenin azalması korunumun bozulduğunu değil, gazın kaptan çıktığını gösterir.",
+        soru: "8 gram hidrojen gazı 64 gram oksijen gazıyla tamamen tepkimeye girerek su oluşturuyor. Kaç gram su oluşur?",
+        cozum: "Kütle korunur: 8 + 64 = 72 gram su oluşur."
+      },
+      "Asitler ve bazlar": {
+        baslangic: "Limon, sirke, sabun ve çamaşır suyuyla turnusol kâğıdını deniyoruz. pH cetvelini bir termometre gibi çiziyoruz: 7 nötr, 7'nin altı asit, üstü baz.",
+        dikkat: "pH değeri 7'den uzaklaştıkça asitlik ya da bazlık kuvvetlenir. pH'ı 2 olan çözelti pH'ı 5 olandan daha asidiktir; öğrenciler büyük sayıyı daha güçlü asit sanabiliyor.",
+        soru: "pH değerleri 3, 7 ve 12 olan üç çözeltiden hangisi kırmızı turnusol kâğıdını maviye çevirir?",
+        cozum: "Kırmızı turnusolü bazlar maviye çevirir. pH'ı 12 olan çözelti bazdır."
+      },
+      "Maddenin ısı ile etkileşimi": {
+        baslangic: "Yazın kum ayağı yakarken deniz suyunun serin kalmasıyla başlıyoruz. Aynı güneşi alan iki maddenin farklı ısınmasını öz ısıyla açıklıyoruz: öz ısısı büyük olan madde geç ısınır, geç soğur.",
+        dikkat: "Hâl değişimi sırasında madde ısı aldığı hâlde sıcaklığı değişmez; alınan enerji tanecikleri birbirinden uzaklaştırmaya harcanır. Sıcaklık–zaman grafiğindeki yatay bölümler bu yüzden var.",
+        soru: "Bir buz parçası ısıtılırken sıcaklık–zaman grafiğinde 0 °C'de yatay bir bölüm görülüyor. Bu bölümde ne olmaktadır?",
+        cozum: "Buz erimektedir. Isı alınmaya devam ettiği hâlde sıcaklık, buzun tamamı eriyene kadar 0 °C'de sabit kalır."
+      },
+      "Basit makineler": {
+        baslangic: "Kapı kolu, makas, el arabası ve bayrak direğindeki makarayla başlıyoruz. Her birinde ne kazandığımızı soruyoruz: kuvvetten mi, yoldan mı, yoksa kuvvetin yönünü değiştirmekten mi?",
+        dikkat: "Basit makineler işten kazanç sağlamaz. Kuvvetten kazanılıyorsa yoldan kaybedilir; bu kuralı bütün sorularda kontrol ettiriyorum.",
+        soru: "Destek noktasına 40 cm uzaklıktaki 60 N'luk bir yük, destekten 120 cm uzağa uygulanan bir kuvvetle dengeleniyor. Uygulanan kuvvet kaç N'dur?",
+        cozum: "Yük × yük kolu = kuvvet × kuvvet kolu: 60 · 40 = F · 120, buradan F = 20 N."
+      },
+      "Besin zinciri ve enerji akışı": {
+        baslangic: "Ot, çekirge, kurbağa ve yılandan oluşan bir zincirle başlıyoruz. Her basamakta enerjinin azaldığını, bir sonraki basamağa yalnızca küçük bir kısmının geçtiğini piramitle çiziyoruz.",
+        dikkat: "Ayrıştırıcılar zincirin dışında kalmaz; bütün basamaklardaki ölü ve atıkları ayrıştırırlar. Zincirden üreticiyi çıkarınca bütün zincirin çöktüğünü de konuşuyoruz.",
+        soru: "Ot → çekirge → kurbağa → yılan besin zincirinde enerji en çok hangi canlıda bulunur? Yılana ulaşan enerji neden azdır?",
+        cozum: "Enerji en çok üretici olan ottadır. Her basamakta enerjinin büyük kısmı canlının kendi yaşamsal faaliyetlerinde kullanılır ve ısı olarak ortama verilir; yılana ancak küçük bir kısmı ulaşır."
+      },
+      "Enerji dönüşümleri": {
+        baslangic: "Fotosentezi bir mutfak gibi anlatıyorum: malzemeler karbondioksit ve su, enerji ışık, ürünler besin ve oksijen. Solunumu da bu besinin parçalanıp enerjiye çevrilmesi olarak kuruyoruz.",
+        dikkat: "Bitkiler de solunum yapar, hem de gece gündüz. Fotosentez ise yalnızca ışıkta olur. 'Bitki gündüz fotosentez, gece solunum yapar' cümlesindeki hatayı özellikle düzeltiyorum.",
+        soru: "Işıklı ortamdaki bir su bitkisinin çıkardığı gaz kabarcıkları, lamba bitkiye yaklaştırılınca artıyor. Kabarcıklar hangi gazdır ve deney neyi gösterir?",
+        cozum: "Kabarcıklar fotosentezde açığa çıkan oksijendir. Deney, ışık şiddeti arttıkça fotosentez hızının arttığını gösterir."
+      },
+      "Madde döngüleri ve çevre sorunları": {
+        baslangic: "Bir karbon atomunun yolculuğunu anlatıyoruz: havadan yaprağa, yapraktan tavşana, tavşandan solunumla yeniden havaya. Su ve azot döngüsünü de aynı yolculuk mantığıyla çiziyoruz.",
+        dikkat: "Bitkiler havadaki azotu doğrudan kullanamaz. Azotu azot bağlayıcı bakteriler ve yıldırımlar bağlar; bitki onu topraktan, azotlu tuzlar hâlinde alır.",
+        soru: "Fosil yakıtların aşırı kullanımı karbon döngüsünü nasıl etkiler ve hangi çevre sorununa yol açar?",
+        cozum: "Yakıtlar yanarken havaya fazladan karbondioksit verilir. Bu, sera etkisini artırarak küresel ısınmaya yol açar."
+      },
+      "Elektrik yükleri ve elektriklenme": {
+        baslangic: "Balonu saça sürtüp duvara yapıştırarak başlıyoruz. Sürtünmeyle yalnızca elektronların yer değiştirdiğini, protonların yerinden oynamadığını vurguluyorum. Sonra elektroskobu yüklü cisimleri yakalayan bir dedektör gibi kullanıyoruz.",
+        dikkat: "Elektriklenmede yer değiştiren tanecik elektrondur. Elektron alan cisim negatif, elektron veren cisim pozitif yüklenir; 'pozitif yük aktarıldı' demek yanlıştır.",
+        soru: "Bir plastik çubuk yün kumaşa sürtülünce negatif yükleniyor. Yün kumaş hangi yükle yüklenir, neden?",
+        cozum: "Pozitif yüklenir. Çubuk kumaştan elektron almıştır; elektron kaybeden kumaşta pozitif yük fazlası kalır."
+      },
+      "Elektrik enerjisinin dönüşümü": {
+        baslangic: "Evdeki cihazları sıralıyoruz: ütü elektriği ısıya, lamba ışığa, vantilatör harekete çeviriyor. Sonra bu elektriğin santralde hangi enerjiden üretildiğini geriye doğru izliyoruz.",
+        dikkat: "Santraller enerjiyi yoktan üretmez, bir türden başka bir türe dönüştürür. Her santralde hangi enerjinin hangisine dönüştüğünü sırayla yazdırıyorum.",
+        soru: "Bir hidroelektrik santralinde elektrik elde edilene kadar hangi enerji dönüşümleri olur?",
+        cozum: "Barajda biriken suyun potansiyel enerjisi, su akarken kinetik enerjiye dönüşür. Su türbini döndürür ve jeneratörde bu hareket enerjisi elektrik enerjisine dönüşür."
+      }
+    }
+  },
   matematik: {
     "8": {
       "Çarpanlar ve katlar": {
@@ -1378,7 +1608,7 @@ const katla = s => s.toLocaleLowerCase("tr").replace(/[çğıöşüâîû]/g, h 
 const kac = s => String(s).replace(/[&<>"']/g, h => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[h]));
 
 // Önizlemede ikinci maddeden sonrası küçük harfle başlasın; özel adlar ve kısaltmalar olduğu gibi kalsın.
-const OZEL_AD = /^(Tales|Öklid|Pisagor|Bayes|Riemann|Linne|Güneş|Ay'|Dünya|DNA|RNA|ATP|EBOB|EKOK|TYT|AYT)/;
+const OZEL_AD = /^(Tales|Öklid|Pisagor|Bayes|Riemann|Linne|Güneş|Ay'|Dünya|DNA|RNA|ATP|EBOB|EKOK|TYT|AYT|Bohr|Lewis|London|Avogadro|Graham|Le Chatelier|Arrhenius|Brønsted|Mendel|Hess|Faraday|Kçç|Türkiye)/;
 function kucukBas(a) {
   if (OZEL_AD.test(a) || (a[1] && a[1] !== a[1].toLocaleLowerCase("tr"))) return a;
   return a[0].toLocaleLowerCase("tr") + a.slice(1);
