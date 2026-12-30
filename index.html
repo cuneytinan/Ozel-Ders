@@ -9,6 +9,10 @@
 <meta property="og:description" content="5. sınıftan YKS'ye matematik, geometri, fen, fizik, kimya ve biyoloji sunumları. Hepsi ücretsiz.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://cuneytinan.github.io/Ozel-Ders/gorsel/ders-rafi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -1707,8 +1711,10 @@ function sorgu(sinif, ders) {
   if (sinif) p.set("sinif", sinif);
   return p.toString();
 }
+// Paylaşılan link: 7/ ya da 7/fen. Bu küçük sayfaların kendi başlığı ve görseli var; açılınca buraya yönlendirir.
 function link() {
   const u = new URL(location.href);
+  if (u.protocol.startsWith("http")) return new URL(durum.sinif ? `${durum.sinif}/${durum.ders}` : "./", u).href;
   u.hash = "";
   u.search = sorgu(durum.sinif, durum.ders);
   return u.toString();
@@ -1718,8 +1724,8 @@ function adresiGuncelle(yeniAdim) {
   if (yeniAdim && s !== location.search.slice(1)) history.pushState(null, "", yol);
   else history.replaceState(null, "", yol);
   const sinif = sinifVer(durum.sinif), ders = dersVer(durum.ders);
-  const metin = !sinif ? "5. sınıftan YKS'ye ders sunumları"
-    : ders ? `${ders.ad}, ${sinif.ad} sunumları ve konuları` : `${sinif.ad} ders sunumları`;
+  const metin = !sinif ? "Ders sunumları, 5. sınıftan YKS'ye"
+    : ders ? `${ders.ad}, ${sinif.ad} sunumları ve konuları` : `Ders sunumları, ${sinif.ad}`;
   whatsapp.href = "https://wa.me/?text=" + encodeURIComponent(`${metin}: ${link()}`);
 }
 
