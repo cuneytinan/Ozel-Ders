@@ -1751,15 +1751,17 @@ function ustuCiz() {
 
 const OK = '<svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
 
-function sunumHTML(k, etiket, q) {
+// Karışık derslerin olduğu rafta ve aramada ders adı da yazılır: "Kimya 2: …", tek dersli rafta yalnız sıra: "2. …"
+function sunumHTML(k, dersAdi, q) {
+  const sira = dersAdi ? `<span class="etiket">${kac(dersAdi)}${k.no ? " " + k.no : ""}:</span> ` : k.no ? `${k.no}. ` : "";
   // Aramada, aranan kelimenin geçtiği başlıklar öne gelsin
   const alt = q ? [...k.alt].sort((a, b) => q.some(x => katla(b).includes(x)) - q.some(x => katla(a).includes(x))) : k.alt;
   const onizleme = alt.slice(0, 4).map(a => a.replace(/\?$/, "")).map((a, i) => i ? kucukBas(a) : a).join(", ") + (alt.length > 4 ? "…" : "");
   return `
     <a class="sunum" href="sunum/${k.f}.html" style="--renk:${k.renk}">
-      <span><span class="k-ad">${isaretle(k.ad, q)}</span>
+      <span><span class="k-ad">${sira}${isaretle(k.ad, q)}</span>
         <span class="k-on">${isaretle(onizleme, q)}</span></span>
-      <span class="k-durum">${etiket ? `<span class="etiket">${kac(etiket)}</span>, ` : ""}${k.n} slayt</span>
+      <span class="k-durum">${k.n} slayt</span>
       ${OK}
     </a>`;
 }
@@ -1866,7 +1868,7 @@ function aramaHTML(ham) {
   const uygun = (s, ...metin) => (!sinifNo.length || sinifNo.includes(s)) && (m => q.every(x => m.includes(x)))(katla(metin.join(" ")));
   let sunumSay = 0, konuSay = 0, sunumlarHTML = "", konularHTML = "";
   SINIFLAR.forEach(s => {
-    const l = dersSirala(sunumlar(s.id)).filter(k => uygun(s.id, k.ad, k.alt.join(" "), dersVer(k.d).ad, s.ad, k.g));
+    const l = dersSirala(sunumlar(s.id)).filter(k => uygun(s.id, k.ad, k.alt.join(" "), dersVer(k.d).ad + " " + k.no, s.ad, k.g));
     sunumSay += l.length;
     sunumlarHTML += RAFLAR.map(g => rafHTML(g ? `${s.ad}: ${g[0] === "Y" ? "yeni program" : g}` : s.ad, l.filter(k => k.g === g), true, q)).join("");
     DERSLER.filter(d => !d.suz).forEach(d => {
