@@ -1663,6 +1663,8 @@ SUNUMLAR.forEach(k => {
   const fen = k.d === "fen" && (FEN.find(s => s.id === k.s) || { temalar: [] }).temalar.find(t => t.ad === k.ad);
   k.renk = fen ? ALANLAR[fen.alan].renk : dersVer(k.d).renk;
 });
+SORULAR.forEach(k => { k.renk = dersVer(k.d).renk; });
+const sorular = (sinif, ders) => SORULAR.filter(k => k.s === sinif && (!ders || k.d === ders));
 const sunumlar = (sinif, ders) => SUNUMLAR.filter(k => k.s === sinif && (!ders || k.d === ders));
 const dersleri = sinif => DERSLER.filter(d => SUNUMLAR.some(k => k.s === sinif && k.d === d.id));
 const anlatimVer = (ders, sinif, konu) => ((ANLATIM[ders.anahtar] || {})[sinif.id] || {})[konu.ad];
@@ -1758,17 +1760,18 @@ function sunumHTML(k, dersAdi, q) {
   const alt = q ? [...k.alt].sort((a, b) => q.some(x => katla(b).includes(x)) - q.some(x => katla(a).includes(x))) : k.alt;
   const onizleme = alt.slice(0, 4).map(a => a.replace(/\?$/, "")).map((a, i) => i ? kucukBas(a) : a).join(", ") + (alt.length > 4 ? "…" : "");
   return `
-    <a class="sunum" href="sunum/${k.f}.html" style="--renk:${k.renk}">
+    <a class="sunum${k.soru ? " soru" : ""}" href="${k.y || `sunum/${k.f}.html`}" style="--renk:${k.renk}">
       <span><span class="k-ad">${sira}${isaretle(k.ad, q)}</span>
         <span class="k-on">${isaretle(onizleme, q)}</span></span>
-      <span class="k-durum">${k.n} slayt</span>
+      <span class="k-durum">${k.soru ? k.soru + " soru" : k.n + " slayt"}</span>
       ${OK}
     </a>`;
 }
+const kacTane = l => { const n = l.filter(k => !k.soru).length, m = l.reduce((t, k) => t + (k.soru || 0), 0); return [n && n + " sunum", m && m + " soru"].filter(Boolean).join(", "); };
 function rafHTML(ad, liste, etiketli, q) {
   return liste.length ? `
     <section class="raf">
-      <div class="raf-bas"><h3>${kac(ad)}</h3><span class="kac">${liste.length} sunum</span></div>
+      <div class="raf-bas"><h3>${kac(ad)}</h3><span class="kac">${kacTane(liste)}</span></div>
       <div class="raf-govde">${liste.map(k => sunumHTML(k, etiketli && dersVer(k.d).ad, q)).join("")}</div>
     </section>` : "";
 }
@@ -1824,7 +1827,7 @@ function sinifHTML(sinif) {
     const r = l.filter(k => k.g === g);
     if (!r.length) return "";
     const dersDers = () => DERSLER.map(d => rafHTML(d.ad, r.filter(k => k.d === d.id))).join("");
-    if (g === "") return dersDers();
+    if (g === "") return DERSLER.map(d => rafHTML(d.ad, [...r.filter(k => k.d === d.id), ...sorular(sinif.id, d.id)])).join("");
     if (g === YENI) return `<div class="bolum"><h3>${kac(g)}</h3><p>Bu yılın 12. sınıfları için değil; bugünün 11. sınıfları önümüzdeki yıl bu konuları görecek.</p></div>${dersDers()}`;
     return rafHTML(g, r, true);
   }).join("");
@@ -1837,11 +1840,13 @@ function dersHTML(sinif, ders) {
   const l = sunumlar(sinif.id, ders.id);
   const veri = ders.veri.find(s => s.id === sinif.id);
   const raflar = RAFLAR.map(g => rafHTML(g || "Sunumlar", l.filter(k => k.g === g))).join("");
+  const soruRafi = rafHTML("Sorular", sorular(sinif.id, ders.id));
   const temalar = veri ? veri.temalar.map(t => temaHTML(ders, veri, t)).join("") : "";
   const cozumlu = veri && veri.temalar.some(t => t.konular.some(k => (!ders.suz || (k.alan || t.alan) === ders.suz) && anlatimVer(ders, veri, k)));
   return `
     <div class="sinif-bas"><h2>${kac(ders.ad)}, ${kac(sinif.ad)}</h2><p>${kac((veri || sinif).not)}</p></div>
     ${raflar}
+    ${soruRafi}
     ${temalar ? `<div class="bolum"><h3>${cozumlu ? "Konu başlıkları ve çözümlü örnekler" : "Konu başlıkları"}</h3><p>${cozumlu ? "Konuya dokunun: nasıl başladığım, nereye dikkat ettiğim ve bir örnek soru." : "Programdaki konuların tam listesi."}</p></div>${temalar}` : ""}`;
 }
 
@@ -1866,11 +1871,13 @@ function aramaHTML(ham) {
   const sinifNo = hepsi.filter(x => /^([5-9]|1[0-2])\.?$/.test(x)).map(x => x.replace(".", ""));
   const q = hepsi.filter(x => !/^([5-9]|1[0-2])\.?$/.test(x));
   const uygun = (s, ...metin) => (!sinifNo.length || sinifNo.includes(s)) && (m => q.every(x => m.includes(x)))(katla(metin.join(" ")));
-  let sunumSay = 0, konuSay = 0, sunumlarHTML = "", konularHTML = "";
+  let sunumSay = 0, konuSay = 0, soruVar = false, sunumlarHTML = "", konularHTML = "";
   SINIFLAR.forEach(s => {
     const l = dersSirala(sunumlar(s.id)).filter(k => uygun(s.id, k.ad, k.alt.join(" "), dersVer(k.d).ad + " " + k.no, s.ad, k.g));
     sunumSay += l.length;
-    sunumlarHTML += RAFLAR.map(g => rafHTML(g ? `${s.ad}: ${g[0] === "Y" ? "yeni program" : g}` : s.ad, l.filter(k => k.g === g), true, q)).join("");
+    const so = sorular(s.id).filter(k => q.length && uygun(s.id, k.ad, k.alt.join(" "), k.ara, dersVer(k.d).ad, s.ad));
+    if (so.length) soruVar = true;
+    sunumlarHTML += RAFLAR.map(g => rafHTML(g ? `${s.ad}: ${g[0] === "Y" ? "yeni program" : g}` : s.ad, [...l.filter(k => k.g === g), ...(g ? [] : so)], true, q)).join("");
     DERSLER.filter(d => !d.suz).forEach(d => {
       const veri = d.veri.find(x => x.id === s.id);
       const r = veri ? veri.temalar.flatMap(t => t.konular.map(k => ({ k, alan: k.alan || t.alan, an: anlatimVer(d, veri, k), t })))
@@ -1884,9 +1891,9 @@ function aramaHTML(ham) {
         </section>`;
     });
   });
-  if (!sunumSay && !konuSay) return `<div class="bos"><p><strong>“${kac(ham)}”</strong> geçen bir konu yok. Kelimenin kökünü yazmayı deneyin.</p></div>`;
+  if (!sunumSay && !konuSay && !soruVar) return `<div class="bos"><p><strong>“${kac(ham)}”</strong> geçen bir konu yok. Kelimenin kökünü yazmayı deneyin.</p></div>`;
   return `
-    <div class="sinif-bas"><h2>“${kac(ham)}”</h2><p>${sunumSay} sunumda, ${konuSay} konu başlığında geçiyor.</p></div>
+    <div class="sinif-bas"><h2>“${kac(ham)}”</h2><p>${[sunumSay && sunumSay + " sunumda", konuSay && konuSay + " konu başlığında", soruVar && "çözümlü sorularda"].filter(Boolean).join(", ")} geçiyor.</p></div>
     ${sunumlarHTML}
     ${konularHTML ? `<div class="bolum"><h3>Konu başlıkları</h3></div>${konularHTML}` : ""}`;
 }
